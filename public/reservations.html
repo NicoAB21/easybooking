@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mes réservations · EasyBooking</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body data-page="reservations">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="/rooms.html">Easy<span>Booking</span></a>
+      <nav class="nav" id="nav" aria-label="Navigation principale"></nav>
+    </div>
+  </header>
+  <section class="hero">
+    <h1>Mes réservations</h1>
+    <p>Retrouvez vos créneaux à venir et passés.</p>
+  </section>
+  <main>
+    <div class="alert" id="alert" role="alert"></div>
+    <section class="res-section">
+      <h2>À venir</h2>
+      <div id="upcoming"></div>
+    </section>
+    <section class="res-section">
+      <h2>Passées</h2>
+      <div id="past"></div>
+    </section>
+  </main>
+</body>
+</html>

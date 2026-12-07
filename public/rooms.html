@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chambres · EasyBooking</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body data-page="rooms">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="/rooms.html">Easy<span>Booking</span></a>
+      <nav class="nav" id="nav" aria-label="Navigation principale"></nav>
+    </div>
+  </header>
+  <section class="hero">
+    <h1>Trouvez votre chambre</h1>
+    <p>Réservez un créneau en quelques clics.</p>
+  </section>
+  <main>
+    <form class="searchbar" id="filters" aria-label="Filtrer les chambres">
+      <label>Date
+        <input type="date" id="f-date" name="date">
+      </label>
+      <label>Début
+        <select id="f-start" name="start"></select>
+      </label>
+      <label>Fin
+        <select id="f-end" name="end"></select>
+      </label>
+      <label>Capacité min.
+        <select id="f-capacity" name="minCapacity">
+          <option value="">Toutes</option>
+          <option value="1">1 pers.</option>
+          <option value="2">2 pers.</option>
+          <option value="4">4 pers.</option>
+          <option value="6">6 pers.</option>
+        </select>
+      </label>
+      <label>Équipement
+        <select id="f-equipment" name="equipment">
+          <option value="">Tous</option>
+          <option value="wifi">Wi-Fi</option>
+          <option value="tv">Télévision</option>
+          <option value="clim">Climatisation</option>
+          <option value="bureau">Bureau</option>
+          <option value="baignoire">Baignoire</option>
+          <option value="vue">Vue</option>
+        </select>
+      </label>
+      <button class="btn" type="submit">Rechercher</button>
+    </form>
+    <div class="alert" id="alert" role="alert"></div>
+    <div class="results-head">
+      <h2 id="results-title">Chambres</h2>
+      <button class="btn-outline btn" type="button" id="reset">Réinitialiser</button>
+    </div>
+    <div class="room-list" id="rooms" aria-live="polite"></div>
+  </main>
+
+  <dialog id="booking" aria-labelledby="booking-title">
+    <div class="dialog-head"><h2 id="booking-title">Réserver</h2></div>
+    <form id="booking-form" method="dialog">
+      <div class="dialog-body" id="step-choose">
+        <div class="alert" id="booking-alert" role="alert"></div>
+        <div class="field">
+          <label for="b-date">Date</label>
+          <input type="date" id="b-date" required>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="b-start">Heure de début</label>
+            <select id="b-start"></select>
+          </div>
+          <div class="field">
+            <label for="b-end">Heure de fin</label>
+            <select id="b-end"></select>
+          </div>
+        </div>
+        <p class="booked" id="b-booked"></p>
+      </div>
+      <div class="dialog-body" id="step-confirm" hidden>
+        <p>Vérifiez votre réservation :</p>
+        <dl class="recap" id="recap"></dl>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn btn-outline" type="button" id="b-cancel">Annuler</button>
+        <button class="btn btn-outline" type="button" id="b-back" hidden>Modifier</button>
+        <button class="btn" type="button" id="b-next">Continuer</button>
+        <button class="btn" type="button" id="b-confirm" hidden>Confirmer la réservation</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "name": "easybooking",
+  "version": "1.0.0",
+  "description": "EasyBooking : réservation de chambres à l’heure, support du projet Test logiciel (EFREI M1)",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --project unit --project integration --project security",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "test:security": "vitest run --project security",
+    "test:perf": "vitest run --project perf",
+    "test:e2e": "playwright test",
+    "test:coverage": "vitest run --project unit --project integration --project security --coverage",
+    "test:report": "node scripts/report.mjs"
+  },
+  "author": "Nicolas ARCHAMBAULT--BONNET, Kelyan KARAOUNI, Ismaël GENET",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.11.1",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/autocannon": "^7.12.7",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/supertest": "^7.2.1",
+    "@vitest/coverage-v8": "^4.1.12",
+    "autocannon": "^9.0.0",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}
