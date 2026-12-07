@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Équipe | Nicolas ARCHAMBAULT--BONNET, Kelyan KARAOUNI, Ismaël GENET |
-| Version testée | commit `729d98d`, fiche générée le 07/12/2026 13:12:46 par `npm run fiche` |
+| Version testée | commit `7dbf36b`, fiche générée le 07/12/2026 13:24:07 par `npm run fiche` |
 | Référentiel | [plan de test](plan-de-test.md) : objectif, étapes, données et exigences de chaque cas |
 
 Chaque cas garde le même identifiant dans le nom du test automatisé, le plan de test et le rapport qualité. L'intitulé décrit le comportement attendu, et la colonne « Résultat obtenu » vient de la dernière exécution.
@@ -108,24 +108,24 @@ Outil : Vitest + Supertest · Code : `tests/security/` · Exports : [junit-secur
 
 Outil : autocannon piloté par Vitest, serveur réel dans un processus séparé · Code : `tests/perf/` · Exports : [perf-results.json](executions/perf-results.json), [perf-results.md](executions/perf-results.md) · Date d'exécution : 07/12/2026 11:55:58 (Node v22.9.0)
 
-Seuils vérifiés par cas : voir l'intitulé de chaque test dans le [plan de test](plan-de-test.md#tests-de-performance). Statut issu de [junit-perf.xml](executions/junit-perf.xml).
+Mesures complètes (nombre de requêtes, latence moyenne) dans [perf-results.md](executions/perf-results.md). Seuils vérifiés par cas : voir l'intitulé de chaque test dans le [plan de test](plan-de-test.md#tests-de-performance). Statut issu de [junit-perf.xml](executions/junit-perf.xml).
 
-| ID | Scénario | Résultat | Conn. | Requêtes | Req/s | Moy. (ms) | p97,5 (ms) | p99 (ms) | Erreurs / non-2xx | Note |
-|---|---|---|---|---|---|---|---|---|---|---|
-| PERF-01 | GET /api/rooms | ✅ Réussi | 50 | 15315 | 3063 | 15.81 | 30 | 37 | 0 / 0 |  |
-| PERF-02 | GET /api/rooms (filtres + créneau) | ✅ Réussi | 50 | 14293 | 2859 | 16.98 | 31 | 38 | 0 / 0 |  |
-| PERF-03 | GET /api/rooms (débit) | ✅ Réussi | 100 | 16323 | 3265 | 30.08 | 58 | 70 | 0 / 0 |  |
-| PERF-04 | GET /api/me | ✅ Réussi | 50 | 20063 | 4013 | 11.94 | 22 | 26 | 0 / 0 |  |
-| PERF-05 | GET /api/reservations (100 lignes) | ✅ Réussi | 50 | 3214 | 643 | 76.66 | 171 | 193 | 0 / 0 |  |
-| PERF-06 | POST /api/login (bcrypt) | ✅ Réussi | 10 | 232 | 46 | 210.22 | 280 | 285 | 0 / 0 |  |
-| PERF-07 | POST /api/register | ✅ Réussi | 5 | 119 | 40 | 122.66 | 249 | 254 | 0 / 0 |  |
-| PERF-08 | GET /rooms.html | ✅ Réussi | 100 | 9107 | 1822 | 54.3 | 84 | 105 | 0 / 0 |  |
-| PERF-09 | 20 réservations simultanées, même créneau | ✅ Réussi | 20 | 20 | - | - | - | - | 0 / 0 | 1 acceptée(s), 19 conflit(s) en 22 ms |
-| PERF-10 | 50 réservations simultanées, créneaux distincts | ✅ Réussi | 50 | 50 | - | - | - | - | 0 / 0 | 50/50 acceptées en 41 ms |
-| PERF-11 | Mixte : chambres + session + réservations | ✅ Réussi | 50 | 22845 | 1523 | 32.29 | 75 | 93 | 0 / 0 |  |
-| PERF-12a | Vague 1 /api/rooms | ✅ Réussi | 50 | 10570 | 2114 | 23.11 | 40 | 51 | 0 / 0 |  |
-| PERF-12b | Vague 2 /api/rooms | ✅ Réussi | 50 | 11482 | 2297 | 21.23 | 43 | 49 | 0 / 0 |  |
-| PERF-12 | Stabilité mémoire | ✅ Réussi | - | - | - | - | - | - | 0 / 0 | RSS 161 → 162 Mo ; p97,5 40 → 43 ms |
+| ID | Scénario | Résultat | Conn. | Req/s | p97,5 (ms) | p99 (ms) | Erreurs / non-2xx | Note |
+|---|---|---|---|---|---|---|---|---|
+| PERF-01 | GET /api/rooms | ✅ Réussi | 50 | 3063 | 30 | 37 | 0 / 0 |  |
+| PERF-02 | GET /api/rooms (filtres + créneau) | ✅ Réussi | 50 | 2859 | 31 | 38 | 0 / 0 |  |
+| PERF-03 | GET /api/rooms (débit) | ✅ Réussi | 100 | 3265 | 58 | 70 | 0 / 0 |  |
+| PERF-04 | GET /api/me | ✅ Réussi | 50 | 4013 | 22 | 26 | 0 / 0 |  |
+| PERF-05 | GET /api/reservations (100 lignes) | ✅ Réussi | 50 | 643 | 171 | 193 | 0 / 0 |  |
+| PERF-06 | POST /api/login (bcrypt) | ✅ Réussi | 10 | 46 | 280 | 285 | 0 / 0 |  |
+| PERF-07 | POST /api/register | ✅ Réussi | 5 | 40 | 249 | 254 | 0 / 0 |  |
+| PERF-08 | GET /rooms.html | ✅ Réussi | 100 | 1822 | 84 | 105 | 0 / 0 |  |
+| PERF-09 | 20 réservations simultanées, même créneau | ✅ Réussi | 20 | - | - | - | 0 / 0 | 1 acceptée(s), 19 conflit(s) en 22 ms |
+| PERF-10 | 50 réservations simultanées, créneaux distincts | ✅ Réussi | 50 | - | - | - | 0 / 0 | 50/50 acceptées en 41 ms |
+| PERF-11 | Mixte : chambres + session + réservations | ✅ Réussi | 50 | 1523 | 75 | 93 | 0 / 0 |  |
+| PERF-12a | Vague 1 /api/rooms | ✅ Réussi | 50 | 2114 | 40 | 51 | 0 / 0 |  |
+| PERF-12b | Vague 2 /api/rooms | ✅ Réussi | 50 | 2297 | 43 | 49 | 0 / 0 |  |
+| PERF-12 | Stabilité mémoire | ✅ Réussi | - | - | - | - | 0 / 0 | RSS 161 → 162 Mo ; p97,5 40 → 43 ms |
 
 ## Tests E2E dans le navigateur (14 cas)
 

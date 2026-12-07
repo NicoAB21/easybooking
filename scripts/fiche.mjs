@@ -46,11 +46,11 @@ sections.push(`## Tests de performance (${perfIds.length} cas)
 
 Outil : autocannon piloté par Vitest, serveur réel dans un processus séparé · Code : \`tests/perf/\` · Exports : [perf-results.json](executions/perf-results.json), [perf-results.md](executions/perf-results.md) · Date d'exécution : ${perf.date ? new Date(perf.date).toLocaleString('fr-FR') : '-'} (Node ${perf.node ?? '?'})
 
-Seuils vérifiés par cas : voir l'intitulé de chaque test dans le [plan de test](plan-de-test.md#tests-de-performance). Statut issu de [junit-perf.xml](executions/junit-perf.xml).
+Mesures complètes (nombre de requêtes, latence moyenne) dans [perf-results.md](executions/perf-results.md). Seuils vérifiés par cas : voir l'intitulé de chaque test dans le [plan de test](plan-de-test.md#tests-de-performance). Statut issu de [junit-perf.xml](executions/junit-perf.xml).
 
-| ID | Scénario | Résultat | Conn. | Requêtes | Req/s | Moy. (ms) | p97,5 (ms) | p99 (ms) | Erreurs / non-2xx | Note |
-|---|---|---|---|---|---|---|---|---|---|---|
-${perf.results.map((r) => `| ${r.id} | ${esc(r.label)} | ${perfStatus[r.id.replace(/[ab]$/, '')] ?? '-'} | ${r.connections ?? '-'} | ${r.requests ?? '-'} | ${r.rps ?? '-'} | ${r.latAvgMs ?? '-'} | ${r.latP97_5Ms ?? '-'} | ${r.latP99Ms ?? '-'} | ${r.errors ?? 0} / ${r.non2xx ?? 0} | ${esc(r.note ?? '')} |`).join('\n')}`);
+| ID | Scénario | Résultat | Conn. | Req/s | p97,5 (ms) | p99 (ms) | Erreurs / non-2xx | Note |
+|---|---|---|---|---|---|---|---|---|
+${perf.results.map((r) => `| ${r.id} | ${esc(r.label)} | ${perfStatus[r.id.replace(/[ab]$/, '')] ?? '-'} | ${r.connections ?? '-'} | ${r.rps ?? '-'} | ${r.latP97_5Ms ?? '-'} | ${r.latP99Ms ?? '-'} | ${r.errors ?? 0} / ${r.non2xx ?? 0} | ${esc(r.note ?? '')} |`).join('\n')}`);
 
 // E2E
 const e2e = read(`${E}/e2e-results.json`) ? JSON.parse(read(`${E}/e2e-results.json`)) : null;

@@ -298,11 +298,9 @@ Chaque scénario dure 5 s (variable `PERF_DURATION`). autocannon ne calcule pas 
 | Plan de test, matrice de traçabilité | Nicolas | Kelyan, Ismaël |
 | Tests unitaires et d'intégration | Kelyan | Nicolas |
 | Tests de sécurité | Ismaël | Kelyan |
-| Tests de performance | Nicolas | Ismaël |
+| Tests de performance, intégration continue | Nicolas | Ismaël |
 | Tests E2E et captures | Kelyan | Ismaël |
 | Fiche de tests, rapport qualité | Ismaël | Nicolas |
-
-*(Répartition indicative à ajuster par l'équipe.)*
 
 ## 11. Livrables
 
