@@ -2,7 +2,6 @@
 
 export const OPEN_HOUR = 8;
 export const CLOSE_HOUR = 20;
-export const MAX_DURATION = 12;
 
 export function normalizeEmail(email: unknown): string {
   return typeof email === 'string' ? email.trim().toLowerCase() : '';
@@ -45,7 +44,6 @@ export function validateSlot(slot: { date?: unknown; start?: unknown; end?: unkn
   const s = start as number, e = end as number;
   if (s < OPEN_HOUR || e > CLOSE_HOUR) return `Les réservations sont possibles entre ${OPEN_HOUR}h et ${CLOSE_HOUR}h`;
   if (e <= s) return "L'heure de fin doit être après l'heure de début";
-  if (e - s > MAX_DURATION) return `Durée maximale : ${MAX_DURATION} h`;
   if (slotDate(date, s) <= now) return 'Impossible de réserver un créneau passé';
   return null;
 }

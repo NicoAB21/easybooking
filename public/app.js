@@ -1,4 +1,4 @@
-// EasyBooking : front sans framework. Tout texte venant du serveur passe par textContent (pas d'innerHTML).
+// EasyBooking : front sans framework. Tout texte venant du serveur passe par textContent, jamais interprété comme du HTML.
 'use strict';
 
 const $ = (sel) => document.querySelector(sel);

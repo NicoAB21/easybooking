@@ -174,7 +174,7 @@ démo), vérifier les deux sections, annuler celle à venir.
 **Réservations**
 
 - **FR-014**: Le système DOIT permettre de réserver une chambre pour une date, une heure de
-  début et une heure de fin (heures pleines, entre 08:00 et 20:00, durée 1 h à 12 h).
+  début et une heure de fin (heures pleines, entre 08:00 et 20:00, donc durée de 1 h à 12 h).
 - **FR-015**: Le système DOIT refuser un créneau passé, une fin ≤ début, ou des horaires hors
   plage.
 - **FR-016**: Le système DOIT refuser toute réservation qui chevauche une réservation active
