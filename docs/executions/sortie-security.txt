@@ -1,0 +1,31 @@
+
+ RUN  v4.1.12 /home/nicocaramel/EFREI/2026-11-19_test-logique/easybooking
+
+ ✓ |security| tests/security/security.test.ts > Injections > SEC-01 injection SQL dans la connexion : refusée, aucune session ouverte 1429ms
+ ✓ |security| tests/security/security.test.ts > Injections > SEC-02 injection SQL dans l’inscription : stockée comme simple texte, tables intactes 220ms
+ ✓ |security| tests/security/security.test.ts > Injections > SEC-03 injection SQL dans les filtres et les paramètres d’URL : sans effet 400ms
+ ✓ |security| tests/security/security.test.ts > Injections > SEC-04 XSS stockée : le contenu est renvoyé en JSON, et le front n’utilise jamais innerHTML 140ms
+ ✓ |security| tests/security/security.test.ts > Injections > SEC-05 injection d’opérateurs (objets/tableaux au lieu de chaînes) : refusée proprement 1022ms
+ ✓ |security| tests/security/security.test.ts > Mots de passe et comptes > SEC-06 mot de passe stocké haché avec bcrypt (jamais en clair) 334ms
+ ✓ |security| tests/security/security.test.ts > Mots de passe et comptes > SEC-07 le mot de passe et son empreinte n’apparaissent dans aucune réponse 989ms
+ ✓ |security| tests/security/security.test.ts > Mots de passe et comptes > SEC-08 pas d’énumération des comptes : même statut et même message pour e-mail inconnu et mauvais mot de passe 1066ms
+ ✓ |security| tests/security/security.test.ts > Mots de passe et comptes > SEC-09 force brute : après 10 échecs, le compte est bloqué (429) même avec le bon mot de passe, les autres comptes non 2881ms
+ ✓ |security| tests/security/security.test.ts > Force brute en parallèle > SEC-21 rafale de 30 tentatives simultanées : au plus 10 traitées, les autres bloquées (429) 5157ms
+ ✓ |security| tests/security/security.test.ts > Authentification et sessions > SEC-10 toutes les routes protégées renvoient 401 sans session 760ms
+ ✓ |security| tests/security/security.test.ts > Authentification et sessions > SEC-11 jeton de session falsifié ou expiré : 401 1227ms
+ ✓ |security| tests/security/security.test.ts > Authentification et sessions > SEC-12 la déconnexion révoque la session côté serveur (rejouer l’ancien cookie échoue) 2195ms
+ ✓ |security| tests/security/security.test.ts > Authentification et sessions > SEC-13 cookie de session : HttpOnly, SameSite=Strict, expiration ; Secure activable 1901ms
+ ✓ |security| tests/security/security.test.ts > Authentification et sessions > SEC-14 jetons de session imprévisibles : 256 bits aléatoires, différents à chaque connexion 2405ms
+ ✓ |security| tests/security/security.test.ts > Contrôle d’accès aux données > SEC-15 IDOR : un utilisateur ne peut ni voir ni annuler la réservation d’un autre (404, pas 403) 2531ms
+ ✓ |security| tests/security/security.test.ts > Contrôle d’accès aux données > SEC-16 affectation de masse : un userId ou un statut envoyé dans le corps est ignoré 1708ms
+ ✓ |security| tests/security/security.test.ts > Robustesse HTTP > SEC-17 en-têtes de sécurité présents et X-Powered-By absent 418ms
+ ✓ |security| tests/security/security.test.ts > Robustesse HTTP > SEC-18 corps de requête trop volumineux (> 10 ko) : 413 134ms
+ ✓ |security| tests/security/security.test.ts > Robustesse HTTP > SEC-19 JSON malformé : 400 sans fuite de trace technique 189ms
+ ✓ |security| tests/security/security.test.ts > Robustesse HTTP > SEC-20 traversée de répertoire : impossible de lire des fichiers hors de public/ 315ms
+
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  11:33:53
+   Duration  29.57s (transform 732ms, setup 0ms, import 1.30s, tests 27.48s, environment 0ms)
+
+JUNIT report written to /home/nicocaramel/EFREI/2026-11-19_test-logique/easybooking/docs/executions/junit-security.xml

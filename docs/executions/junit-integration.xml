@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="22" failures="0" errors="0" time="12.416866718">
+    <testsuite name="tests/integration/api.test.ts" timestamp="2026-12-07T10:33:50.135Z" hostname="OrdiDeNico" tests="22" failures="0" errors="0" skipped="0" time="12.416866718">
+        <testcase classname="tests/integration/api.test.ts" name="US1 — Compte et session &gt; IT-01 inscription valide : 201, compte renvoyé sans mot de passe, e-mail normalisé" time="0.435379273">
+        </testcase>
+        <testcase classname="tests/integration/api.test.ts" name="US1 — Compte et session &gt; IT-02 inscription avec un e-mail déjà utilisé (casse différente) : 409" time="0.255820026">
+        </testcase>
+        <testcase classname="tests/integration/api.test.ts" name="US1 — Compte et session &gt; IT-03 inscription invalide : 400 avec message explicite et aucun compte créé" time="0.032456221">
+        </testcase>
+        <testcase classname="tests/integration/api.test.ts" name="US1 — Compte et session &gt; IT-04 connexion valide : cookie de session posé et /api/me renvoie le compte" time="0.416684773">
+        </testcase>
+        <testcase classname="tests/integration/api.test.ts" name="US1 — Compte et session &gt; IT-05 connexion refusée : mauvais mot de passe ou champs manquants" time="0.26095448">
+        </testcase>
+        <testcase classname="tests/integration/api.test.ts" name="US1 — Compte et session &gt; IT-06 la session persiste entre les requêtes puis la déconnexion la termine" time="0.719984986">
+        </testcase>
+        <testcase classname="tests/integration/api.test.ts" name="US1 — Concurrence &gt; IT-22 5 inscriptions simultanées avec le même e-mail : 1 compte créé, 4 refus (409)" time="0.776348539">
+        </testcase>
+        <testcase classname="tests/integration/api.test.ts" name="US2 — Chambres et filtres &gt; IT-07 liste complète : 10 chambres avec nom, capacité, équipements, image, état" time="0.667804002">
+        </testcase>
+        <testcase classname="tests/integration/api.test.ts" name="US2 — Chambres et filtres &gt; IT-08 filtre capacité minimale" time="0.482923864">
+        </testcase>
+        <testcase classname="tests/integration/api.test.ts" name="US2 — Chambres et filtres &gt; IT-09 filtre équipements (plusieurs = tous requis) combiné à la capacité" time="0.437462706">
+        </testcase>
+        <testcase classname="tests/integration/api.test.ts" name="US2 — Chambres et filtres &gt; IT-10 filtre créneau : exclut les chambres réservées sur un créneau qui chevauche et les chambres hors service" time="0.560377299">
+        </testcase>
+        <testcase classname="tests/integration/api.test.ts" name="US2 — Chambres et filtres &gt; IT-11 filtres invalides : 400" time="0.519455154">
+        </testcase>
+        <testcase classname="tests/integration/api.test.ts" name="US2 — Chambres et filtres &gt; IT-12 détail d’une chambre : créneaux réservés du jour, 404 si inconnue" time="0.424366818">
+        </testcase>
+        <testcase classname="tests/integration/api.test.ts" name="US3 — Réservation &gt; IT-13 réservation valide : 201 et enregistrée en base au nom de l’utilisateur" time="0.482534426">
+        </testcase>
+        <testcase classname="tests/integration/api.test.ts" name="US3 — Réservation &gt; IT-14 conflit : un autre utilisateur ne peut pas réserver un créneau qui chevauche (409)" time="0.874992241">
+        </testcase>
+        <testcase classname="tests/integration/api.test.ts" name="US3 — Réservation &gt; IT-15 créneau invalide ou passé : 400" time="0.547241886">
+        </testcase>
+        <testcase classname="tests/integration/api.test.ts" name="US3 — Réservation &gt; IT-16 chambre inexistante (404) ou hors service (409)" time="0.642764865">
+        </testcase>
+        <testcase classname="tests/integration/api.test.ts" name="US4 — Mes réservations et annulation &gt; IT-17 liste séparée en « à venir » et « passées », triée, sans les annulées" time="0.782997307">
+        </testcase>
+        <testcase classname="tests/integration/api.test.ts" name="US4 — Mes réservations et annulation &gt; IT-18 annulation d’une réservation à venir : 204 et le créneau redevient réservable" time="1.517997262">
+        </testcase>
+        <testcase classname="tests/integration/api.test.ts" name="US4 — Mes réservations et annulation &gt; IT-19 annulation refusée : réservation passée ou déjà annulée (409), inexistante (404)" time="0.730930251">
+        </testcase>
+        <testcase classname="tests/integration/api.test.ts" name="US4 — Mes réservations et annulation &gt; IT-20 parcours complet : inscription → connexion → recherche → réservation → liste → annulation → déconnexion" time="0.547713736">
+        </testcase>
+        <testcase classname="tests/integration/api.test.ts" name="US4 — Mes réservations et annulation &gt; IT-21 pages du front servies et route API inconnue en 404 JSON" time="0.25835532">
+        </testcase>
+    </testsuite>
+</testsuites>

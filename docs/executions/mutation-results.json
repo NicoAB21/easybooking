@@ -1,0 +1,91 @@
+[
+  {
+    "id": "M01",
+    "mutation": "Créneaux adjacents considérés comme chevauchants",
+    "killed": true,
+    "killedBy": [
+      "UT-18",
+      "IT-10",
+      "IT-14"
+    ]
+  },
+  {
+    "id": "M02",
+    "mutation": "Longueur minimale du mot de passe abaissée à 6",
+    "killed": true,
+    "killedBy": [
+      "UT-07"
+    ]
+  },
+  {
+    "id": "M03",
+    "mutation": "E-mail non normalisé en minuscules",
+    "killed": true,
+    "killedBy": [
+      "UT-01",
+      "IT-01",
+      "IT-02",
+      "IT-04"
+    ]
+  },
+  {
+    "id": "M04",
+    "mutation": "Réservation en cours considérée comme passée",
+    "killed": true,
+    "killedBy": [
+      "UT-19"
+    ]
+  },
+  {
+    "id": "M05",
+    "mutation": "Plus de contrôle de disponibilité à la réservation",
+    "killed": true,
+    "killedBy": [
+      "IT-14"
+    ]
+  },
+  {
+    "id": "M06",
+    "mutation": "Annulation possible de la réservation d'un autre (IDOR)",
+    "killed": true,
+    "killedBy": [
+      "IT-19",
+      "SEC-15"
+    ]
+  },
+  {
+    "id": "M07",
+    "mutation": "Session expirée ou jeton inconnu acceptés",
+    "killed": true,
+    "killedBy": [
+      "SEC-11",
+      "SEC-15",
+      "SEC-16"
+    ]
+  },
+  {
+    "id": "M08",
+    "mutation": "Filtre équipements en OU au lieu de ET",
+    "killed": true,
+    "killedBy": [
+      "IT-09"
+    ]
+  },
+  {
+    "id": "M09",
+    "mutation": "Limitation des tentatives de connexion supprimée",
+    "killed": true,
+    "killedBy": [
+      "SEC-09",
+      "SEC-21"
+    ]
+  },
+  {
+    "id": "M10",
+    "mutation": "En-tête anti-clickjacking supprimé",
+    "killed": true,
+    "killedBy": [
+      "SEC-17"
+    ]
+  }
+]

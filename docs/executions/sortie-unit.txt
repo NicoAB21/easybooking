@@ -1,0 +1,31 @@
+
+ RUN  v4.1.12 /home/nicocaramel/EFREI/2026-11-19_test-logique/easybooking
+
+ ✓ |unit| tests/unit/rules.test.ts > Inscription : normalisation et validation > UT-01 normalizeEmail met en minuscules et retire les espaces 10ms
+ ✓ |unit| tests/unit/rules.test.ts > Inscription : normalisation et validation > UT-02 normalizeEmail renvoie une chaîne vide pour une valeur non textuelle 1ms
+ ✓ |unit| tests/unit/rules.test.ts > Inscription : normalisation et validation > UT-03 accepte une inscription valide 1ms
+ ✓ |unit| tests/unit/rules.test.ts > Inscription : normalisation et validation > UT-04 nom d'utilisateur : bornes 3 et 30 acceptées (valeurs limites) 1ms
+ ✓ |unit| tests/unit/rules.test.ts > Inscription : normalisation et validation > UT-05 nom d'utilisateur : 2 et 31 caractères, vide ou espaces refusés 10ms
+ ✓ |unit| tests/unit/rules.test.ts > Inscription : normalisation et validation > UT-06 e-mail : formats invalides refusés 1ms
+ ✓ |unit| tests/unit/rules.test.ts > Inscription : normalisation et validation > UT-07 mot de passe : 7 caractères refusé, 8 accepté (valeur limite) 1ms
+ ✓ |unit| tests/unit/rules.test.ts > Inscription : normalisation et validation > UT-08 mot de passe : sans chiffre ou sans lettre refusé 0ms
+ ✓ |unit| tests/unit/rules.test.ts > Inscription : normalisation et validation > UT-09 mot de passe : plus de 72 caractères refusé (limite bcrypt), 72 accepté 2ms
+ ✓ |unit| tests/unit/rules.test.ts > Inscription : normalisation et validation > UT-10 mot de passe non textuel refusé 0ms
+ ✓ |unit| tests/unit/rules.test.ts > Créneaux de réservation > UT-11 accepte un créneau futur valide 1ms
+ ✓ |unit| tests/unit/rules.test.ts > Créneaux de réservation > UT-12 refuse une date mal formée ou inexistante 1ms
+ ✓ |unit| tests/unit/rules.test.ts > Créneaux de réservation > UT-13 refuse des heures non entières ou non numériques 0ms
+ ✓ |unit| tests/unit/rules.test.ts > Créneaux de réservation > UT-14 plage d'ouverture : 8h-20h acceptés, 7h et 21h refusés (valeurs limites) 0ms
+ ✓ |unit| tests/unit/rules.test.ts > Créneaux de réservation > UT-15 refuse une heure de fin égale ou antérieure au début 0ms
+ ✓ |unit| tests/unit/rules.test.ts > Créneaux de réservation > UT-16 refuse un créneau passé, y compris déjà commencé 0ms
+ ✓ |unit| tests/unit/rules.test.ts > Chevauchement et réservations passées > UT-17 détecte les chevauchements (partiel, inclus, identique) 1ms
+ ✓ |unit| tests/unit/rules.test.ts > Chevauchement et réservations passées > UT-18 les créneaux adjacents ou disjoints ne se chevauchent pas 0ms
+ ✓ |unit| tests/unit/rules.test.ts > Chevauchement et réservations passées > UT-19 isPast : passée quand l'heure de fin est atteinte 0ms
+ ✓ |unit| tests/unit/rules.test.ts > Limitation des tentatives de connexion > UT-20 bloque après le nombre maximal d’échecs puis débloque après la fenêtre 2ms
+ ✓ |unit| tests/unit/rules.test.ts > Limitation des tentatives de connexion > UT-21 reset efface les échecs (connexion réussie) 0ms
+
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  11:33:31
+   Duration  1.01s (transform 315ms, setup 0ms, import 373ms, tests 48ms, environment 0ms)
+
+JUNIT report written to /home/nicocaramel/EFREI/2026-11-19_test-logique/easybooking/docs/executions/junit-unit.xml

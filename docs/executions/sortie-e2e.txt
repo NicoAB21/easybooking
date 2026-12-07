@@ -1,0 +1,19 @@
+
+Running 14 tests using 1 worker
+
+  ✓   1 tests/e2e/easybooking.spec.ts:49:1 › E2E-01 inscription réussie : message de succès puis redirection vers la connexion (4.9s)
+  ✓   2 tests/e2e/easybooking.spec.ts:57:1 › E2E-02 inscription refusée : e-mail invalide puis mot de passe trop faible (3.3s)
+  ✓   3 tests/e2e/easybooking.spec.ts:65:1 › E2E-03 inscription refusée : e-mail déjà utilisé (6.7s)
+  ✓   4 tests/e2e/easybooking.spec.ts:74:1 › E2E-04 connexion refusée avec un mauvais mot de passe (4.4s)
+  ✓   5 tests/e2e/easybooking.spec.ts:84:1 › E2E-05 connexion réussie : session conservée après rechargement de la page (6.0s)
+  ✓   6 tests/e2e/easybooking.spec.ts:93:1 › E2E-06 page protégée sans session : redirection vers la connexion (1.3s)
+  ✓   7 tests/e2e/easybooking.spec.ts:99:1 › E2E-07 liste et filtres : capacité, équipement, et chambre hors service non réservable (5.8s)
+  ✓   8 tests/e2e/easybooking.spec.ts:114:1 › E2E-08 réservation : choix du créneau, récapitulatif, confirmation (6.8s)
+  ✓   9 tests/e2e/easybooking.spec.ts:128:1 › E2E-09 annulation au récapitulatif : rien n’est enregistré (7.2s)
+  ✓  10 tests/e2e/easybooking.spec.ts:137:1 › E2E-10 conflit : un second utilisateur ne peut pas réserver un créneau déjà pris (10.9s)
+  ✓  11 tests/e2e/easybooking.spec.ts:152:1 › E2E-11 recherche par créneau : la chambre réservée disparaît des résultats (7.7s)
+  ✓  12 tests/e2e/easybooking.spec.ts:167:1 › E2E-12 mes réservations : affichage puis annulation après confirmation (8.3s)
+  ✓  13 tests/e2e/easybooking.spec.ts:184:1 › E2E-13 XSS : un nom d’utilisateur contenant du HTML est affiché comme du texte, jamais exécuté (4.8s)
+  ✓  14 tests/e2e/easybooking.spec.ts:198:1 › E2E-14 déconnexion : retour à la connexion et pages protégées inaccessibles (5.1s)
+
+  14 passed (3.9m)

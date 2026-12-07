@@ -1,0 +1,32 @@
+
+ RUN  v4.1.12 /home/nicocaramel/EFREI/2026-11-19_test-logique/easybooking
+
+ ✓ |integration| tests/integration/api.test.ts > US1 — Compte et session > IT-01 inscription valide : 201, compte renvoyé sans mot de passe, e-mail normalisé 435ms
+ ✓ |integration| tests/integration/api.test.ts > US1 — Compte et session > IT-02 inscription avec un e-mail déjà utilisé (casse différente) : 409 256ms
+ ✓ |integration| tests/integration/api.test.ts > US1 — Compte et session > IT-03 inscription invalide : 400 avec message explicite et aucun compte créé 32ms
+ ✓ |integration| tests/integration/api.test.ts > US1 — Compte et session > IT-04 connexion valide : cookie de session posé et /api/me renvoie le compte 417ms
+ ✓ |integration| tests/integration/api.test.ts > US1 — Compte et session > IT-05 connexion refusée : mauvais mot de passe ou champs manquants 261ms
+ ✓ |integration| tests/integration/api.test.ts > US1 — Compte et session > IT-06 la session persiste entre les requêtes puis la déconnexion la termine 720ms
+ ✓ |integration| tests/integration/api.test.ts > US1 — Concurrence > IT-22 5 inscriptions simultanées avec le même e-mail : 1 compte créé, 4 refus (409) 776ms
+ ✓ |integration| tests/integration/api.test.ts > US2 — Chambres et filtres > IT-07 liste complète : 10 chambres avec nom, capacité, équipements, image, état 668ms
+ ✓ |integration| tests/integration/api.test.ts > US2 — Chambres et filtres > IT-08 filtre capacité minimale 483ms
+ ✓ |integration| tests/integration/api.test.ts > US2 — Chambres et filtres > IT-09 filtre équipements (plusieurs = tous requis) combiné à la capacité 437ms
+ ✓ |integration| tests/integration/api.test.ts > US2 — Chambres et filtres > IT-10 filtre créneau : exclut les chambres réservées sur un créneau qui chevauche et les chambres hors service 560ms
+ ✓ |integration| tests/integration/api.test.ts > US2 — Chambres et filtres > IT-11 filtres invalides : 400 519ms
+ ✓ |integration| tests/integration/api.test.ts > US2 — Chambres et filtres > IT-12 détail d’une chambre : créneaux réservés du jour, 404 si inconnue 424ms
+ ✓ |integration| tests/integration/api.test.ts > US3 — Réservation > IT-13 réservation valide : 201 et enregistrée en base au nom de l’utilisateur 483ms
+ ✓ |integration| tests/integration/api.test.ts > US3 — Réservation > IT-14 conflit : un autre utilisateur ne peut pas réserver un créneau qui chevauche (409) 875ms
+ ✓ |integration| tests/integration/api.test.ts > US3 — Réservation > IT-15 créneau invalide ou passé : 400 547ms
+ ✓ |integration| tests/integration/api.test.ts > US3 — Réservation > IT-16 chambre inexistante (404) ou hors service (409) 643ms
+ ✓ |integration| tests/integration/api.test.ts > US4 — Mes réservations et annulation > IT-17 liste séparée en « à venir » et « passées », triée, sans les annulées 783ms
+ ✓ |integration| tests/integration/api.test.ts > US4 — Mes réservations et annulation > IT-18 annulation d’une réservation à venir : 204 et le créneau redevient réservable 1518ms
+ ✓ |integration| tests/integration/api.test.ts > US4 — Mes réservations et annulation > IT-19 annulation refusée : réservation passée ou déjà annulée (409), inexistante (404) 731ms
+ ✓ |integration| tests/integration/api.test.ts > US4 — Mes réservations et annulation > IT-20 parcours complet : inscription → connexion → recherche → réservation → liste → annulation → déconnexion 548ms
+ ✓ |integration| tests/integration/api.test.ts > US4 — Mes réservations et annulation > IT-21 pages du front servies et route API inconnue en 404 JSON 258ms
+
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  11:33:35
+   Duration  14.94s (transform 898ms, setup 0ms, import 1.81s, tests 12.42s, environment 5ms)
+
+JUNIT report written to /home/nicocaramel/EFREI/2026-11-19_test-logique/easybooking/docs/executions/junit-integration.xml

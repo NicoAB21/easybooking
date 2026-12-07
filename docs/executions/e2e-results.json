@@ -3,9 +3,7 @@
     "argv": [
       "/usr/bin/node",
       "/home/nicocaramel/EFREI/2026-11-19_test-logique/easybooking/node_modules/.bin/playwright",
-      "test",
-      "-g",
-      "E2E-08"
+      "test"
     ],
     "configFile": "/home/nicocaramel/EFREI/2026-11-19_test-logique/easybooking/playwright.config.ts",
     "rootDir": "/home/nicocaramel/EFREI/2026-11-19_test-logique/easybooking/tests/e2e",
@@ -118,6 +116,244 @@
       "line": 0,
       "specs": [
         {
+          "title": "E2E-01 inscription réussie : message de succès puis redirection vers la connexion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4904,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T10:37:41.067Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d9a81e8316afe3e32bc9-bdb868ce320472a7df0c",
+          "file": "easybooking.spec.ts",
+          "line": 49,
+          "column": 1
+        },
+        {
+          "title": "E2E-02 inscription refusée : e-mail invalide puis mot de passe trop faible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3255,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T10:37:47.929Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d9a81e8316afe3e32bc9-aff3efc4fb8c4c2c89b7",
+          "file": "easybooking.spec.ts",
+          "line": 57,
+          "column": 1
+        },
+        {
+          "title": "E2E-03 inscription refusée : e-mail déjà utilisé",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6733,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T10:37:51.335Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d9a81e8316afe3e32bc9-eb87bca00cca24e6854a",
+          "file": "easybooking.spec.ts",
+          "line": 65,
+          "column": 1
+        },
+        {
+          "title": "E2E-04 connexion refusée avec un mauvais mot de passe",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4365,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T10:37:58.257Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d9a81e8316afe3e32bc9-4ee89f560f553231699a",
+          "file": "easybooking.spec.ts",
+          "line": 74,
+          "column": 1
+        },
+        {
+          "title": "E2E-05 connexion réussie : session conservée après rechargement de la page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6028,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T10:38:02.689Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d9a81e8316afe3e32bc9-f972d00e07a1eaf6ceda",
+          "file": "easybooking.spec.ts",
+          "line": 84,
+          "column": 1
+        },
+        {
+          "title": "E2E-06 page protégée sans session : redirection vers la connexion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1338,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T10:38:08.791Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d9a81e8316afe3e32bc9-8d493a6e9e190a6fff42",
+          "file": "easybooking.spec.ts",
+          "line": 93,
+          "column": 1
+        },
+        {
+          "title": "E2E-07 liste et filtres : capacité, équipement, et chambre hors service non réservable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5841,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T10:38:10.302Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d9a81e8316afe3e32bc9-a331d586fa1caf55013a",
+          "file": "easybooking.spec.ts",
+          "line": 99,
+          "column": 1
+        },
+        {
           "title": "E2E-08 réservation : choix du créneau, récapitulatif, confirmation",
           "ok": true,
           "tags": [],
@@ -133,12 +369,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5593,
+                  "duration": 6780,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-07T10:01:21.720Z",
+                  "startTime": "2026-12-07T10:38:16.240Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -150,15 +386,219 @@
           "file": "easybooking.spec.ts",
           "line": 114,
           "column": 1
+        },
+        {
+          "title": "E2E-09 annulation au récapitulatif : rien n’est enregistré",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7158,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T10:38:23.110Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d9a81e8316afe3e32bc9-2152e4f8ed3e770fbd87",
+          "file": "easybooking.spec.ts",
+          "line": 128,
+          "column": 1
+        },
+        {
+          "title": "E2E-10 conflit : un second utilisateur ne peut pas réserver un créneau déjà pris",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10895,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T10:38:30.371Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d9a81e8316afe3e32bc9-711dbf4c7a9411f13e1b",
+          "file": "easybooking.spec.ts",
+          "line": 137,
+          "column": 1
+        },
+        {
+          "title": "E2E-11 recherche par créneau : la chambre réservée disparaît des résultats",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7715,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T10:38:41.404Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d9a81e8316afe3e32bc9-0003cdc24d5ff17aab90",
+          "file": "easybooking.spec.ts",
+          "line": 152,
+          "column": 1
+        },
+        {
+          "title": "E2E-12 mes réservations : affichage puis annulation après confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8343,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T10:38:49.277Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d9a81e8316afe3e32bc9-241a91cc2bf9ce396e3d",
+          "file": "easybooking.spec.ts",
+          "line": 167,
+          "column": 1
+        },
+        {
+          "title": "E2E-13 XSS : un nom d’utilisateur contenant du HTML est affiché comme du texte, jamais exécuté",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4769,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T10:38:57.755Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d9a81e8316afe3e32bc9-5f064963b7590d28534f",
+          "file": "easybooking.spec.ts",
+          "line": 184,
+          "column": 1
+        },
+        {
+          "title": "E2E-14 déconnexion : retour à la connexion et pages protégées inaccessibles",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5068,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T10:39:02.656Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d9a81e8316afe3e32bc9-f86411ffb2051f8e1a29",
+          "file": "easybooking.spec.ts",
+          "line": 198,
+          "column": 1
         }
       ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-07T10:01:15.532Z",
-    "duration": 12543.895,
-    "expected": 1,
+    "startTime": "2026-12-07T10:35:13.875Z",
+    "duration": 234426.137,
+    "expected": 14,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0
