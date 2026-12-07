@@ -264,7 +264,7 @@ Durée par scénario : 5 s (variable `PERF_DURATION`). autocannon ne donne pas l
 | PERF-09 | Même créneau demandé 20 fois simultanément | 20 requêtes parallèles | exactement 1 × 201 et 19 × 409 | SC-003 |
 | PERF-10 | 50 réservations simultanées distinctes | 50 requêtes parallèles | toutes 201 en < 3 s | FR-016 |
 | PERF-11 | Endurance, charge mixte | 50 connexions, 15 s | p99 < 500 ms, 0 erreur | SC-004 |
-| PERF-12 | Fuite mémoire | 2 vagues identiques | RSS + < 100 Mo, latence ≤ 2 × vague 1 | — |
+| PERF-12 | Fuite mémoire | 2 vagues identiques | RSS + < 100 Mo, 2e vague p97,5 < 300 ms | — |
 
 ### 8.5 Tests de bout en bout — `tests/e2e/easybooking.spec.ts`
 
