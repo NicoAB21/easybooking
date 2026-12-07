@@ -3,14 +3,12 @@
 | | |
 |---|---|
 | Équipe | Nicolas ARCHAMBAULT--BONNET, Kelyan KARAOUNI, Ismaël GENET |
-| Version testée | commit `7dbf36b`, fiche générée le 07/12/2026 13:24:07 par `npm run fiche` |
-| Référentiel | [plan de test](plan-de-test.md) : objectif, étapes, données et exigences de chaque cas |
-
-Chaque cas garde le même identifiant dans le nom du test automatisé, le plan de test et le rapport qualité. L'intitulé décrit le comportement attendu, et la colonne « Résultat obtenu » vient de la dernière exécution.
+| Version testée | commit `49e8448` |
+| Référentiel | [plan de test](plan-de-test.md) |
 
 ## Synthèse
 
-| Type de test | Cas | Réussis | Export brut | Sortie / preuves |
+| Type de test | Cas | Réussis | Export | Sortie |
 |---|---|---|---|---|
 | Tests unitaires | 21 | 21 | [junit-unit.xml](executions/junit-unit.xml) | [sortie-unit.txt](executions/sortie-unit.txt) |
 | Tests d'intégration | 22 | 22 | [junit-integration.xml](executions/junit-integration.xml) | [sortie-integration.txt](executions/sortie-integration.txt) |
@@ -21,9 +19,9 @@ Chaque cas garde le même identifiant dans le nom du test automatisé, le plan d
 
 ## Tests unitaires (21 cas)
 
-Outil : Vitest · Code : `tests/unit/` · Exports : [junit-unit.xml](executions/junit-unit.xml), [sortie-unit.txt](executions/sortie-unit.txt) · Date d'exécution : 07/12/2026 11:33:32
+Exécuté le 07/12/2026 11:33:32. Export : [junit-unit.xml](executions/junit-unit.xml).
 
-| ID | Cas de test (résultat attendu) | Résultat obtenu | Durée |
+| ID | Cas de test | Résultat | Durée |
 |---|---|---|---|
 | UT-01 | normalizeEmail met en minuscules et retire les espaces | ✅ Réussi | 10 ms |
 | UT-02 | normalizeEmail renvoie une chaîne vide pour une valeur non textuelle | ✅ Réussi | 1 ms |
@@ -49,9 +47,9 @@ Outil : Vitest · Code : `tests/unit/` · Exports : [junit-unit.xml](executions/
 
 ## Tests d'intégration (22 cas)
 
-Outil : Vitest + Supertest · Code : `tests/integration/` · Exports : [junit-integration.xml](executions/junit-integration.xml), [sortie-integration.txt](executions/sortie-integration.txt) · Date d'exécution : 07/12/2026 11:33:50
+Exécuté le 07/12/2026 11:33:50. Export : [junit-integration.xml](executions/junit-integration.xml).
 
-| ID | Cas de test (résultat attendu) | Résultat obtenu | Durée |
+| ID | Cas de test | Résultat | Durée |
 |---|---|---|---|
 | IT-01 | inscription valide : 201, compte renvoyé sans mot de passe, e-mail normalisé | ✅ Réussi | 435 ms |
 | IT-02 | inscription avec un e-mail déjà utilisé (casse différente) : 409 | ✅ Réussi | 256 ms |
@@ -78,9 +76,9 @@ Outil : Vitest + Supertest · Code : `tests/integration/` · Exports : [junit-in
 
 ## Tests de sécurité (21 cas)
 
-Outil : Vitest + Supertest · Code : `tests/security/` · Exports : [junit-security.xml](executions/junit-security.xml), [sortie-security.txt](executions/sortie-security.txt) · Date d'exécution : 07/12/2026 11:34:22
+Exécuté le 07/12/2026 11:34:22. Export : [junit-security.xml](executions/junit-security.xml).
 
-| ID | Cas de test (résultat attendu) | Résultat obtenu | Durée |
+| ID | Cas de test | Résultat | Durée |
 |---|---|---|---|
 | SEC-01 | injection SQL dans la connexion : refusée, aucune session ouverte | ✅ Réussi | 1429 ms |
 | SEC-02 | injection SQL dans l’inscription : stockée comme simple texte, tables intactes | ✅ Réussi | 220 ms |
@@ -106,11 +104,9 @@ Outil : Vitest + Supertest · Code : `tests/security/` · Exports : [junit-secur
 
 ## Tests de performance (12 cas)
 
-Outil : autocannon piloté par Vitest, serveur réel dans un processus séparé · Code : `tests/perf/` · Exports : [perf-results.json](executions/perf-results.json), [perf-results.md](executions/perf-results.md) · Date d'exécution : 07/12/2026 11:55:58 (Node v22.9.0)
+Exécuté le 07/12/2026 11:55:58. Export : [perf-results.md](executions/perf-results.md).
 
-Mesures complètes (nombre de requêtes, latence moyenne) dans [perf-results.md](executions/perf-results.md). Seuils vérifiés par cas : voir l'intitulé de chaque test dans le [plan de test](plan-de-test.md#tests-de-performance). Statut issu de [junit-perf.xml](executions/junit-perf.xml).
-
-| ID | Scénario | Résultat | Conn. | Req/s | p97,5 (ms) | p99 (ms) | Erreurs / non-2xx | Note |
+| ID | Scénario | Résultat | Conn. | Req/s | p97,5 (ms) | p99 (ms) | Erreurs | Note |
 |---|---|---|---|---|---|---|---|---|
 | PERF-01 | GET /api/rooms | ✅ Réussi | 50 | 3063 | 30 | 37 | 0 / 0 |  |
 | PERF-02 | GET /api/rooms (filtres + créneau) | ✅ Réussi | 50 | 2859 | 31 | 38 | 0 / 0 |  |
@@ -127,11 +123,11 @@ Mesures complètes (nombre de requêtes, latence moyenne) dans [perf-results.md]
 | PERF-12b | Vague 2 /api/rooms | ✅ Réussi | 50 | 2297 | 43 | 49 | 0 / 0 |  |
 | PERF-12 | Stabilité mémoire | ✅ Réussi | - | - | - | - | 0 / 0 | RSS 161 → 162 Mo ; p97,5 40 → 43 ms |
 
-## Tests E2E dans le navigateur (14 cas)
+## Tests E2E (14 cas)
 
-Outil : Playwright (Chromium) · Code : `tests/e2e/` · Exports : [e2e-results.json](executions/e2e-results.json), captures d'écran dans [executions/captures/](executions/captures/) · Date d'exécution : 07/12/2026 11:35:13
+Exécuté le 07/12/2026 11:35:13. Export : [e2e-results.json](executions/e2e-results.json). Captures en annexe.
 
-| ID | Cas de test (résultat attendu) | Résultat obtenu | Durée | Preuve |
+| ID | Cas de test | Résultat | Durée | Capture |
 |---|---|---|---|---|
 | E2E-01 | inscription réussie : message de succès puis redirection vers la connexion | ✅ Réussi | 4904 ms | [E2E-01-inscription-ok](executions/captures/E2E-01-inscription-ok.png) |
 | E2E-02 | inscription refusée : e-mail invalide puis mot de passe trop faible | ✅ Réussi | 3255 ms | [E2E-02-inscription-invalide](executions/captures/E2E-02-inscription-invalide.png) |
@@ -148,11 +144,11 @@ Outil : Playwright (Chromium) · Code : `tests/e2e/` · Exports : [e2e-results.j
 | E2E-13 | XSS : un nom d’utilisateur contenant du HTML est affiché comme du texte, jamais exécuté | ✅ Réussi | 4769 ms | [E2E-13-xss-neutralise](executions/captures/E2E-13-xss-neutralise.png) |
 | E2E-14 | déconnexion : retour à la connexion et pages protégées inaccessibles | ✅ Réussi | 5068 ms | [E2E-14-deconnexion](executions/captures/E2E-14-deconnexion.png) |
 
-## Contrôle de l'efficacité des tests : mutation manuelle (10/10 mutants tués)
+## Tests de mutation (10/10 détectés)
 
-Script : `scripts/mutation.py` · Export : [mutation-results.json](executions/mutation-results.json). Un bug est injecté à la fois dans le code ; il est « tué » si au moins un test échoue.
+Un bug injecté à la fois avec `scripts/mutation.py`.
 
-| Mutant | Bug injecté | Tué ? | Tests qui l'ont détecté |
+| Mutant | Bug injecté | Détecté | Par |
 |---|---|---|---|
 | M01 | Créneaux adjacents considérés comme chevauchants | ✅ oui | UT-18, IT-10, IT-14 |
 | M02 | Longueur minimale du mot de passe abaissée à 6 | ✅ oui | UT-07 |
@@ -165,88 +161,60 @@ Script : `scripts/mutation.py` · Export : [mutation-results.json](executions/mu
 | M09 | Limitation des tentatives de connexion supprimée | ✅ oui | SEC-09, SEC-21 |
 | M10 | En-tête anti-clickjacking supprimé | ✅ oui | SEC-17 |
 
-## Annexe : captures d'écran des tests E2E
+## Annexe : captures d'écran
 
-### E2E-01-inscription-ok
-
-E2E-01 : inscription réussie : message de succès puis redirection vers la connexion
+### E2E-01
 
 ![E2E-01-inscription-ok](executions/captures/E2E-01-inscription-ok.png)
 
-### E2E-02-inscription-invalide
-
-E2E-02 : inscription refusée : e-mail invalide puis mot de passe trop faible
+### E2E-02
 
 ![E2E-02-inscription-invalide](executions/captures/E2E-02-inscription-invalide.png)
 
-### E2E-03-email-existant
-
-E2E-03 : inscription refusée : e-mail déjà utilisé
+### E2E-03
 
 ![E2E-03-email-existant](executions/captures/E2E-03-email-existant.png)
 
-### E2E-04-connexion-refusee
-
-E2E-04 : connexion refusée avec un mauvais mot de passe
+### E2E-04
 
 ![E2E-04-connexion-refusee](executions/captures/E2E-04-connexion-refusee.png)
 
-### E2E-05-liste-chambres
-
-E2E-05 : connexion réussie : session conservée après rechargement de la page
+### E2E-05
 
 ![E2E-05-liste-chambres](executions/captures/E2E-05-liste-chambres.png)
 
-### E2E-07-filtres
-
-E2E-07 : liste et filtres : capacité, équipement, et chambre hors service non réservable
+### E2E-07
 
 ![E2E-07-filtres](executions/captures/E2E-07-filtres.png)
 
-### E2E-08a-recapitulatif
-
-E2E-08a :  (étape a)
+### E2E-08aa
 
 ![E2E-08a-recapitulatif](executions/captures/E2E-08a-recapitulatif.png)
 
-### E2E-08b-reservation-confirmee
-
-E2E-08b :  (étape b)
+### E2E-08bb
 
 ![E2E-08b-reservation-confirmee](executions/captures/E2E-08b-reservation-confirmee.png)
 
-### E2E-10-conflit
-
-E2E-10 : conflit : un second utilisateur ne peut pas réserver un créneau déjà pris
+### E2E-10
 
 ![E2E-10-conflit](executions/captures/E2E-10-conflit.png)
 
-### E2E-11-recherche-creneau
-
-E2E-11 : recherche par créneau : la chambre réservée disparaît des résultats
+### E2E-11
 
 ![E2E-11-recherche-creneau](executions/captures/E2E-11-recherche-creneau.png)
 
-### E2E-12a-mes-reservations
-
-E2E-12a :  (étape a)
+### E2E-12aa
 
 ![E2E-12a-mes-reservations](executions/captures/E2E-12a-mes-reservations.png)
 
-### E2E-12b-annulation
-
-E2E-12b :  (étape b)
+### E2E-12bb
 
 ![E2E-12b-annulation](executions/captures/E2E-12b-annulation.png)
 
-### E2E-13-xss-neutralise
-
-E2E-13 : XSS : un nom d’utilisateur contenant du HTML est affiché comme du texte, jamais exécuté
+### E2E-13
 
 ![E2E-13-xss-neutralise](executions/captures/E2E-13-xss-neutralise.png)
 
-### E2E-14-deconnexion
-
-E2E-14 : déconnexion : retour à la connexion et pages protégées inaccessibles
+### E2E-14
 
 ![E2E-14-deconnexion](executions/captures/E2E-14-deconnexion.png)

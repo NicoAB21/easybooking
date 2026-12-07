@@ -9,7 +9,7 @@
 
 ## 1. Synthèse
 
-L'application est conforme au sujet et peut être livrée. Les 5 fonctions demandées sont en place et les 90 cas de test automatisés, répartis sur 5 types, passent. La campagne a trouvé 8 anomalies : les 7 qui touchaient le produit sont corrigées, et chacune a maintenant un test de non-régression.
+L'application est conforme au sujet. Les 90 tests passent. 8 anomalies ont été trouvées, les 7 qui touchaient le produit sont corrigées et testées.
 
 | Indicateur | Valeur | Objectif | Statut |
 |---|---|---|---|
@@ -22,9 +22,9 @@ L'application est conforme au sujet et peut être livrée. Les 5 fonctions deman
 | Score de mutation | 10 bugs injectés sur 10 détectés | 100 % | ✅ |
 | Anomalies bloquantes ou majeures ouvertes | 0 | 0 | ✅ |
 
-## 2. Ce qui a été testé
+## 2. Tests réalisés
 
-| Type | Cas | Outil | Durée d'exécution (indicative) | Exports |
+| Type | Cas | Outil | Durée | Exports |
 |---|---|---|---|---|
 | Unitaires | 21 | Vitest | < 0,1 s | [junit-unit.xml](executions/junit-unit.xml) |
 | Intégration | 22 | Vitest + Supertest | ≈ 15 s | [junit-integration.xml](executions/junit-integration.xml) |
@@ -32,7 +32,7 @@ L'application est conforme au sujet et peut être livrée. Les 5 fonctions deman
 | Performance | 12 | autocannon + Vitest | ≈ 90 s | [perf-results.md](executions/perf-results.md), [junit-perf.xml](executions/junit-perf.xml) |
 | E2E | 14 | Playwright (Chromium) | 1 à 3 min | [e2e-results.json](executions/e2e-results.json), [captures](executions/captures/) |
 
-L'intégration continue (GitHub Actions, `.github/workflows/ci.yml`) lance les 5 suites à chaque push sur `main` et garde la couverture, les résultats de perf et les captures E2E comme artefacts.
+La CI GitHub Actions lance les 5 suites à chaque push sur `main`.
 
 ### Couverture de code
 
@@ -42,11 +42,11 @@ L'intégration continue (GitHub Actions, `.github/workflows/ci.yml`) lance les 5
 | `src/app.ts` (API) | 97,6 % | 90,1 % | 100 % | Erreur SQL inattendue ré-émise ; gestionnaire d'erreur 500 |
 | `src/db.ts` (base) | 100 % | 60 % | 100 % | Branche « fichier sur disque » (les tests utilisent `:memory:`) |
 
-Les lignes non couvertes sont des chemins d'erreur imprévue : on ne peut les déclencher qu'en cassant la base. Le rapport détaillé est dans [executions/coverage/index.html](executions/coverage/index.html).
+Les lignes non couvertes sont des erreurs imprévues, qu'on ne peut provoquer qu'en cassant la base.
 
-### Efficacité des tests : mutation
+### Tests de mutation
 
-La couverture dit quelles lignes les tests exécutent, pas si les tests vérifient le résultat. Pour le savoir, nous avons injecté 10 bugs réalistes dans le code, un à la fois, avec `scripts/mutation.py`, et regardé quels tests échouaient :
+10 bugs injectés un par un dans le code (`scripts/mutation.py`) :
 
 | Bug injecté | Détecté par |
 |---|---|
@@ -61,11 +61,11 @@ La couverture dit quelles lignes les tests exécutent, pas si les tests vérifie
 | Limitation des connexions supprimée | SEC-09, SEC-21 |
 | En-tête anti-clickjacking supprimé | SEC-17 |
 
-Les 10 bugs ont été détectés. Deux ne l'ont été que par un seul test (vérification de disponibilité, filtre d'équipements), c'est là que la suite est la plus mince. PERF-09 et E2E-10 attraperaient aussi le premier, mais ces suites lentes ne font pas partie de la campagne de mutation.
+Les 10 sont détectés. Deux ne le sont que par un seul test : c'est là que la suite est la plus mince.
 
-## 3. Résultats de performance
+## 3. Performance
 
-Mesures du [dernier export](executions/perf-results.md), sur poste au repos (8 cœurs, WSL2), 5 s par scénario :
+Poste au repos (8 cœurs), 5 s par scénario :
 
 | Scénario | Débit | Latence p97,5 | Seuil | Verdict |
 |---|---|---|---|---|
@@ -78,11 +78,11 @@ Mesures du [dernier export](executions/perf-results.md), sur poste au repos (8 c
 | Charge mixte 15 s (PERF-11) | ≈ 1 520 req/s | 75 ms (p99 93 ms) | p99 < 500 ms | ✅ |
 | Mémoire après 2 vagues (PERF-12) | - | - | + < 100 Mo | ✅ 161 → 162 Mo |
 
-Les objectifs de la spécification (SC-002 : moins de 300 ms à 50 utilisateurs ; SC-004 : au moins 100 req/s) sont dépassés d'un facteur 6 à 20. La connexion est lente exprès : un hachage bcrypt coûte environ 100 ms de calcul, ce qui freine aussi la force brute. « Mes réservations » est le point le plus lent, parce que l'API renvoie toutes les réservations de l'utilisateur sans pagination (voir § 6).
+Les objectifs (moins de 300 ms à 50 utilisateurs, au moins 100 req/s) sont largement dépassés. La connexion est lente exprès : bcrypt freine la force brute. « Mes réservations » est le plus lent car il n'y a pas de pagination.
 
-Pendant une partie de la campagne, le poste de développement faisait tourner un autre calcul intensif. Sous cette charge, les mêmes scénarios tombaient à environ 270 req/s et certains seuils étaient dépassés. Les chiffres du tableau viennent d'une exécution sur poste au repos (12/12 réussis, le 07/12/2026 à 11:55). La CI GitHub Actions, sur une machine dédiée, refait le contrôle à chaque push.
+Sur poste chargé par un autre programme, les mêmes scénarios tombaient à environ 270 req/s. La CI refait la mesure à chaque push sur une machine dédiée.
 
-## 4. Anomalies détectées
+## 4. Anomalies
 
 | # | Anomalie | Gravité | Détectée par | Correction | Non-régression |
 |---|---|---|---|---|---|
@@ -95,9 +95,9 @@ Pendant une partie de la campagne, le poste de développement faisait tourner un
 | A7 | better-sqlite3 v13 provoque une erreur de segmentation sur Node 22.9 | Majeure (environnement) | Démarrage de l'application | Version 12 figée | Tous les tests (démarrage) |
 | A8 | La règle « durée maximale 12 h » ne pouvait jamais se déclencher (la plage 8h-20h l'impose déjà) | Mineure (code mort) | Conception des cas aux valeurs limites | Règle supprimée | UT-14 |
 
-A1 est un défaut de conception que les tests fonctionnels ne pouvaient pas voir : chaque requête prise seule donnait le bon résultat, c'est sous charge que le serveur se bloquait. Les correctifs ont eux-mêmes créé de nouveaux problèmes (A1 a amené A2 et A3, et la correction de A2 a amené A5), et à chaque fois un autre type de test les a repérés. C'est pour cela que nous combinons plusieurs types de tests et que la CI relance toute la suite à chaque push. Enfin, A4 a été trouvée en regardant une capture d'écran alors que tous les tests E2E passaient ; nous avons ajouté l'assertion qui manquait.
+A1 n'apparaissait que sous charge. Plusieurs correctifs ont créé de nouveaux problèmes (A1 a amené A2 et A3, A2 a amené A5), repérés à chaque fois par un autre type de test. A4 a été vue sur une capture alors que les tests E2E passaient.
 
-Les tests eux-mêmes avaient des défauts, corrigés pendant la campagne : 3 sélecteurs Playwright ambigus (E2E-07, 11, 13), un faux positif dans SEC-04 (un commentaire contenait le mot recherché), des délais trop courts pour les tests d'API sur machine chargée (passés de 5 s à 20 s), et un critère instable dans PERF-12, qui comparait deux latences de quelques dizaines de millisecondes.
+Défauts corrigés dans les tests eux-mêmes : 3 sélecteurs Playwright ambigus, un faux positif dans SEC-04, des délais trop courts, un critère instable dans PERF-12.
 
 ## 5. Conformité au sujet
 
@@ -111,9 +111,9 @@ Les tests eux-mêmes avaient des défauts, corrigés pendant la campagne : 3 sé
 | Interface simple, navigation claire | ✅ | Captures E2E (style inspiré de Booking) |
 | Documentation de l'API | ✅ | [api.md](api.md) |
 
-## 6. Risques résiduels et recommandations
+## 6. Risques restants
 
-| Risque résiduel | Niveau | Recommandation |
+| Risque | Niveau | Recommandation |
 |---|---|---|
 | Password spraying : un attaquant qui essaie un mot de passe courant sur beaucoup de comptes différents n'est pas freiné, puisque la limite est par compte | Moyen | Ajouter une limite plus large par IP (par exemple 100 tentatives par minute) en plus de la limite par compte |
 | Le compteur de tentatives est en mémoire : il repart à zéro au redémarrage et n'est pas partagé entre plusieurs serveurs | Faible (1 seul serveur) | Stockage partagé (Redis) si l'application passe sur plusieurs serveurs |
@@ -126,6 +126,4 @@ Les tests eux-mêmes avaient des défauts, corrigés pendant la campagne : 3 sé
 
 ## 7. Conclusion
 
-Les 24 exigences fonctionnelles sont validées par 90 cas automatisés, que `npm run rapports` rejoue en une commande. La couverture (98 %) et la campagne de mutation (10 bugs sur 10 détectés) montrent que ces tests vérifient bien le comportement du code. La campagne a aussi trouvé 7 défauts réels dans le produit ou son environnement, dont une faille de sécurité introduite par un correctif de performance. Tous sont corrigés, et un test exécuté en CI empêche chacun de revenir.
-
-Le principal risque restant est le password spraying (§ 6). Il sort du périmètre du sujet, c'est l'amélioration que nous ferions en premier.
+Les 24 exigences sont validées par 90 tests automatisés (`npm run rapports`). Couverture de 98 %, 10 bugs injectés sur 10 détectés. 7 défauts réels ont été trouvés et corrigés, dont une faille de sécurité. La prochaine amélioration serait la protection contre le password spraying.

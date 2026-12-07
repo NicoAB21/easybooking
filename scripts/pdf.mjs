@@ -24,15 +24,20 @@ marked.use({
   },
 });
 
+const AR = '/mnt/c/Windows/Fonts'; // Arial de Windows (WSL) ; sinon Liberation Sans, mêmes métriques
 const CSS = `
+@font-face { font-family: "ArialDoc"; src: local("Arial"), url("file://${AR}/arial.ttf"); }
+@font-face { font-family: "ArialDoc"; font-weight: bold; src: local("Arial Bold"), url("file://${AR}/arialbd.ttf"); }
+@font-face { font-family: "ArialDoc"; font-style: italic; src: local("Arial Italic"), url("file://${AR}/ariali.ttf"); }
 @page { size: A4; }
-body { font-family: "DejaVu Serif", Georgia, serif; font-size: 10.5pt; color: #000; background: #fff; line-height: 1.45; }
+body { font-family: "ArialDoc", "Liberation Sans", sans-serif; font-size: 10.5pt; color: #000; background: #fff; line-height: 1.45; }
 h1 { font-size: 18pt; margin: 0 0 12px; }
 h2 { font-size: 13.5pt; margin: 22px 0 8px; break-after: avoid; }
 h3 { font-size: 11.5pt; margin: 16px 0 6px; break-after: avoid; }
 p, li { margin: 5px 0; }
 a { color: #000; text-decoration: underline; }
-code, pre { font-family: "DejaVu Sans Mono", monospace; font-size: 8.5pt; }
+code { font-family: inherit; }
+pre { font-family: "Liberation Mono", monospace; font-size: 8.5pt; }
 pre { border: 1px solid #000; padding: 6px 8px; white-space: pre-wrap; }
 table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 8.5pt; }
 th, td { border: 1px solid #000; padding: 4px 6px; text-align: left; vertical-align: top; overflow-wrap: break-word; }
@@ -71,7 +76,7 @@ for (const [name, title] of DOCS) {
     printBackground: true,
     displayHeaderFooter: true,
     headerTemplate: '<span></span>',
-    footerTemplate: `<div style="font-size:7.5pt;color:#000;width:100%;padding:0 20mm;display:flex;justify-content:space-between;font-family:serif"><span>EasyBooking · ${title}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
+    footerTemplate: `<div style="font-size:7.5pt;color:#000;width:100%;padding:0 20mm;display:flex;justify-content:space-between;font-family:Arial,sans-serif"><span>EasyBooking · ${title}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
     margin: { top: '20mm', bottom: '20mm', left: '20mm', right: '20mm' },
   });
   rmSync(tmp);

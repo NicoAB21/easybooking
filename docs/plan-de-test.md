@@ -10,7 +10,7 @@
 
 ## 1. Objet
 
-Ce plan dit quoi tester dans EasyBooking, comment, avec quels outils et selon quels critères on considère l'application validée. Il couvre 5 types de tests, avec au moins 10 cas chacun (le sujet demande au moins 4 types) :
+Ce plan décrit les tests d'EasyBooking : 5 types, au moins 10 cas par type.
 
 | Type | Cas | Outil | Ce qu'on vérifie |
 |---|---|---|---|
@@ -21,13 +21,13 @@ Ce plan dit quoi tester dans EasyBooking, comment, avec quels outils et selon qu
 | Bout en bout (E2E) | 14 | Playwright (Chromium) | Les parcours utilisateur dans un vrai navigateur, avec captures d'écran |
 | Total | 90 | | |
 
-Chaque cas a un identifiant unique (`UT-01`, `SEC-15`…), repris dans le nom du test automatisé, dans ce plan, dans la fiche de tests et dans le rapport qualité.
+Chaque cas a un identifiant (`UT-01`, `SEC-15`…) repris dans le code, la fiche de tests et le rapport.
 
 ## 2. Périmètre
 
-### 2.1 Fonctionnalités testées (exigences du sujet)
+### 2.1 Fonctionnalités testées
 
-| Réf. | Fonctionnalité | Exigences ([spécification](specification.md)) |
+| Réf. | Fonctionnalité | Exigences |
 |---|---|---|
 | F1 | Créer un compte : nom, e-mail, mot de passe, validation, messages de succès/erreur | FR-001 à FR-005 |
 | F2 | Connexion, session maintenue jusqu'à la déconnexion, déconnexion | FR-006 à FR-010 |
@@ -55,9 +55,9 @@ Chaque cas a un identifiant unique (`UT-01`, `SEC-15`…), repris dans le nom du
    + transverses : Sécurité (21) au niveau API · Performance (12) sur serveur réel
 ```
 
-Les règles métier sont regroupées dans `src/rules.ts`, sous forme de fonctions pures (sans base ni réseau), ce qui permet de les tester en détail en unitaire. Les tests d'intégration vérifient que l'API les applique bien, et les tests E2E rejouent quelques parcours complets dans le navigateur.
+Les règles métier sont dans `src/rules.ts`, sans base ni réseau, et sont testées en unitaire. L'intégration vérifie l'API, l'E2E quelques parcours complets.
 
-### 3.2 Techniques de conception des cas
+### 3.2 Techniques de test
 
 | Technique | Application | Exemples |
 |---|---|---|
@@ -113,7 +113,7 @@ Les règles métier sont regroupées dans `src/rules.ts`, sous forme de fonction
 
 Une anomalie est bloquante si une fonction principale est inutilisable ou si une faille de sécurité est exploitable, majeure si une fonction est dégradée ou contournable, mineure s'il s'agit d'un défaut visuel ou de confort.
 
-## 6. Risques et priorités
+## 6. Risques
 
 | Risque produit | Impact | Probabilité | Priorité | Couvert par |
 |---|---|---|---|---|
@@ -133,7 +133,7 @@ Une anomalie est bloquante si une fonction principale est inutilisable ou si une
 | Tests instables (dates, concurrence) | Horloge injectable, dates relatives, base neuve par test |
 | Tests qui passent sans rien vérifier | Campagne de mutation (§ 9) |
 
-## 7. Matrice de traçabilité des exigences
+## 7. Matrice de traçabilité
 
 | Exigence | Description courte | UT | IT | SEC | PERF | E2E |
 |---|---|---|---|---|---|---|
@@ -162,13 +162,13 @@ Une anomalie est bloquante si une fonction principale est inutilisable ou si une
 | FR-023 | Contenu affiché comme du texte | | | 04 | | 13 |
 | FR-024 | API documentée | | 21 | 17, 19 | | |
 
-Chaque exigence a au moins un cas de test, et les exigences P1 (FR-004, 006 à 010, 016, 021, 023) sont testées par au moins deux types de tests.
+Chaque exigence a au moins un test. Les exigences P1 sont couvertes par au moins deux types.
 
 ## 8. Catalogue des cas de test
 
-Abréviations des techniques : EQ classes d'équivalence, VL valeurs limites, TD table de décision, ET transitions d'état, NEG test négatif, CC concurrence, ATK attaque.
+EQ : classes d'équivalence, VL : valeurs limites, TD : table de décision, ET : transitions d'état, NEG : test négatif, CC : concurrence, ATK : attaque.
 
-### 8.1 Tests unitaires (`tests/unit/rules.test.ts`)
+### 8.1 Tests unitaires
 
 | ID | Objectif | Tech. | Données | Résultat attendu |
 |---|---|---|---|---|
@@ -194,7 +194,7 @@ Abréviations des techniques : EQ classes d'équivalence, VL valeurs limites, TD
 | UT-20 | Limiteur : blocage puis fenêtre | VL, ET | 3 tentatives max / 60 s | Bloqué à la 3e, autre IP libre, débloqué après 60 s |
 | UT-21 | Limiteur : remise à zéro | ET | 2 échecs puis succès | Débloqué |
 
-### 8.2 Tests d'intégration (`tests/integration/api.test.ts`)
+### 8.2 Tests d'intégration
 
 | ID | Objectif | Tech. | Étapes | Résultat attendu |
 |---|---|---|---|---|
@@ -221,7 +221,7 @@ Abréviations des techniques : EQ classes d'équivalence, VL valeurs limites, TD
 | IT-21 | Pages et route inconnue | EQ | pages HTML/CSS/JS ; `/api/inconnue` | 200 ; 404 JSON |
 | IT-22 | Inscriptions simultanées identiques | CC | 5 inscriptions en parallèle, même e-mail | 1 × 201, 4 × 409, 1 seul compte |
 
-### 8.3 Tests de sécurité (`tests/security/security.test.ts`)
+### 8.3 Tests de sécurité
 
 | ID | Menace (OWASP) | Tech. | Attaque simulée | Résultat attendu |
 |---|---|---|---|---|
@@ -247,9 +247,9 @@ Abréviations des techniques : EQ classes d'équivalence, VL valeurs limites, TD
 | SEC-20 | Traversée de répertoire (A01) | ATK | `/../package.json`, variantes encodées | Jamais 200 |
 | SEC-21 | Force brute en rafale (A07) | ATK, CC | 30 tentatives simultanées | ≤ 10 traitées, ≥ 20 bloquées (429) |
 
-### 8.4 Tests de performance (`tests/perf/perf.test.ts`)
+### 8.4 Tests de performance
 
-Chaque scénario dure 5 s (variable `PERF_DURATION`). autocannon ne calcule pas le p95, nous utilisons donc le p97,5, qui est plus strict.
+Chaque scénario dure 5 s. On mesure le p97,5 (autocannon ne donne pas le p95).
 
 | ID | Scénario | Charge | Seuil d'acceptation | Exigence |
 |---|---|---|---|---|
@@ -266,7 +266,7 @@ Chaque scénario dure 5 s (variable `PERF_DURATION`). autocannon ne calcule pas 
 | PERF-11 | Endurance, charge mixte | 50 connexions, 15 s | p99 < 500 ms, 0 erreur | SC-004 |
 | PERF-12 | Fuite mémoire | 2 vagues identiques | RSS + < 100 Mo, 2e vague p97,5 < 300 ms | - |
 
-### 8.5 Tests de bout en bout (`tests/e2e/easybooking.spec.ts`)
+### 8.5 Tests E2E
 
 | ID | Parcours | Étapes principales | Résultat attendu | Capture |
 |---|---|---|---|---|
@@ -285,11 +285,11 @@ Chaque scénario dure 5 s (variable `PERF_DURATION`). autocannon ne calcule pas 
 | E2E-13 | XSS dans le navigateur | nom `<img src=x onerror=alert(1)>` | affiché en texte, aucune image injectée, aucune alerte | ✔ |
 | E2E-14 | Déconnexion | « Se déconnecter » puis ouvrir `/rooms.html` | retour à la connexion | ✔ |
 
-## 9. Contrôle de la qualité des tests
+## 9. Qualité des tests
 
 1. Couverture de code (`npm run test:coverage`) : objectif ≥ 90 % des lignes de `src/`.
-2. Tests de mutation (`python3 scripts/mutation.py`) : 10 bugs réalistes sont injectés un par un (chevauchement, IDOR, session, limiteur, en-tête…). Chaque bug doit faire échouer au moins un test. Résultat dans la [fiche de tests](fiche-de-tests.md#contrôle-de-lefficacité-des-tests--mutation-manuelle-1010-mutants-tués).
-3. Revue des captures d'écran E2E : on vérifie à l'œil que les écrans sont corrects. C'est ainsi que l'anomalie A4 a été trouvée (voir le rapport).
+2. Tests de mutation (`python3 scripts/mutation.py`) : 10 bugs réalistes sont injectés un par un (chevauchement, IDOR, session, limiteur, en-tête…). Chaque bug doit faire échouer au moins un test. Résultat dans la [fiche de tests](fiche-de-tests.md).
+3. Revue des captures d'écran E2E (a permis de trouver l'anomalie A4).
 
 ## 10. Organisation
 
