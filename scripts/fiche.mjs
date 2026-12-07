@@ -6,7 +6,7 @@ const E = 'docs/executions';
 const decode = (s) => s.replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
 const esc = (s) => String(s).replace(/\|/g, '\\|');
 const read = (f) => (existsSync(f) ? readFileSync(f, 'utf8') : null);
-const mtime = (f) => (existsSync(f) ? statSync(f).mtime.toLocaleString('fr-FR') : '—');
+const mtime = (f) => (existsSync(f) ? statSync(f).mtime.toLocaleString('fr-FR') : '-');
 
 const captures = existsSync(`${E}/captures`) ? readdirSync(`${E}/captures`).sort() : [];
 const proofFor = (id) => captures.filter((c) => c.startsWith(`${id}-`)).map((c) => `[${c.replace('.png', '')}](executions/captures/${c})`).join('<br>');
@@ -25,7 +25,7 @@ function junit(suite) {
 
 function table(rows, proof = false) {
   const head = proof ? '| ID | Cas de test (résultat attendu) | Résultat obtenu | Durée | Preuve |\n|---|---|---|---|---|' : '| ID | Cas de test (résultat attendu) | Résultat obtenu | Durée |\n|---|---|---|---|';
-  return [head, ...rows.map((r) => `| ${r.id} | ${esc(r.title)} | ${r.status} | ${r.ms} ms |${proof ? ` ${proofFor(r.id) || '—'} |` : ''}`)].join('\n');
+  return [head, ...rows.map((r) => `| ${r.id} | ${esc(r.title)} | ${r.status} | ${r.ms} ms |${proof ? ` ${proofFor(r.id) || '-'} |` : ''}`)].join('\n');
 }
 
 const sections = [];
@@ -44,13 +44,13 @@ const perfIds = [...new Set(perf.results.map((r) => r.id.replace(/[ab]$/, '')))]
 summary.push(['Tests de performance', perfIds.length, Object.values(perfStatus).filter((s) => s.startsWith('✅')).length, 'perf-results.json', 'perf-results.md']);
 sections.push(`## Tests de performance (${perfIds.length} cas)
 
-Outil : autocannon piloté par Vitest, serveur réel dans un processus séparé · Code : \`tests/perf/\` · Exports : [perf-results.json](executions/perf-results.json), [perf-results.md](executions/perf-results.md) · Date d'exécution : ${perf.date ? new Date(perf.date).toLocaleString('fr-FR') : '—'} (Node ${perf.node ?? '?'})
+Outil : autocannon piloté par Vitest, serveur réel dans un processus séparé · Code : \`tests/perf/\` · Exports : [perf-results.json](executions/perf-results.json), [perf-results.md](executions/perf-results.md) · Date d'exécution : ${perf.date ? new Date(perf.date).toLocaleString('fr-FR') : '-'} (Node ${perf.node ?? '?'})
 
 Seuils vérifiés par cas : voir l'intitulé de chaque test dans le [plan de test](plan-de-test.md#tests-de-performance). Statut issu de [junit-perf.xml](executions/junit-perf.xml).
 
 | ID | Scénario | Résultat | Conn. | Requêtes | Req/s | Moy. (ms) | p97,5 (ms) | p99 (ms) | Erreurs / non-2xx | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
-${perf.results.map((r) => `| ${r.id} | ${esc(r.label)} | ${perfStatus[r.id.replace(/[ab]$/, '')] ?? '—'} | ${r.connections ?? '—'} | ${r.requests ?? '—'} | ${r.rps ?? '—'} | ${r.latAvgMs ?? '—'} | ${r.latP97_5Ms ?? '—'} | ${r.latP99Ms ?? '—'} | ${r.errors ?? 0} / ${r.non2xx ?? 0} | ${esc(r.note ?? '')} |`).join('\n')}`);
+${perf.results.map((r) => `| ${r.id} | ${esc(r.label)} | ${perfStatus[r.id.replace(/[ab]$/, '')] ?? '-'} | ${r.connections ?? '-'} | ${r.requests ?? '-'} | ${r.rps ?? '-'} | ${r.latAvgMs ?? '-'} | ${r.latP97_5Ms ?? '-'} | ${r.latP99Ms ?? '-'} | ${r.errors ?? 0} / ${r.non2xx ?? 0} | ${esc(r.note ?? '')} |`).join('\n')}`);
 
 // E2E
 const e2e = read(`${E}/e2e-results.json`) ? JSON.parse(read(`${E}/e2e-results.json`)) : null;
@@ -61,9 +61,9 @@ const e2eRows = specs.map((s) => {
   return { id, title: rest.join(' '), status: r.status === 'passed' ? '✅ Réussi' : `❌ ${r.status}`, ms: r.duration };
 });
 summary.push(['Tests E2E (bout en bout)', e2eRows.length, e2eRows.filter((r) => r.status.startsWith('✅')).length, 'e2e-results.json', 'captures/']);
-sections.push(`## Tests E2E — navigateur (${e2eRows.length} cas)
+sections.push(`## Tests E2E dans le navigateur (${e2eRows.length} cas)
 
-Outil : Playwright (Chromium) · Code : \`tests/e2e/\` · Exports : [e2e-results.json](executions/e2e-results.json), captures d'écran dans [executions/captures/](executions/captures/) · Date d'exécution : ${e2e ? new Date(e2e.stats.startTime).toLocaleString('fr-FR') : '—'}
+Outil : Playwright (Chromium) · Code : \`tests/e2e/\` · Exports : [e2e-results.json](executions/e2e-results.json), captures d'écran dans [executions/captures/](executions/captures/) · Date d'exécution : ${e2e ? new Date(e2e.stats.startTime).toLocaleString('fr-FR') : '-'}
 
 ${table(e2eRows, true)}`);
 
@@ -77,23 +77,37 @@ Script : \`scripts/mutation.py\` · Export : [mutation-results.json](executions/
 |---|---|---|---|
 ${mut.map((m) => `| ${m.id} | ${esc(m.mutation)} | ${m.killed ? '✅ oui' : '❌ non'} | ${m.killedBy.join(', ')} |`).join('\n')}`);
 
+// Annexe : captures intégrées comme images (une par étape clé des tests E2E).
+const titleOf = Object.fromEntries(e2eRows.map((r) => [r.id, r.title]));
+const annex = captures.map((c) => {
+  const name = c.replace('.png', '');
+  const id = name.split('-').slice(0, 2).join('-');
+  const step = name.split('-')[1].match(/\d+([a-z])$/)?.[1];
+  return `### ${name}\n\n${id} : ${esc(titleOf[id] ?? '')}${step ? ` (étape ${step})` : ''}\n\n![${name}](executions/captures/${c})`;
+});
+
 const total = summary.reduce((n, s) => n + s[1], 0);
-writeFileSync('docs/fiche-de-tests.md', `# Fiche de tests — EasyBooking
+writeFileSync('docs/fiche-de-tests.md', `# Fiche de tests – EasyBooking
 
-**Équipe** : Nicolas ARCHAMBAULT--BONNET, Kelyan KARAOUNI, Ismaël GENET
-**Version testée** : commit \`${process.env.GIT_SHA ?? 'voir historique Git'}\` · **Généré le** : ${new Date().toLocaleString('fr-FR')} par \`npm run fiche\` à partir des exports d'exécution
-**Référentiel** : [plan de test](plan-de-test.md) (objectifs, étapes, données et matrice de traçabilité de chaque cas)
+| | |
+|---|---|
+| Équipe | Nicolas ARCHAMBAULT--BONNET, Kelyan KARAOUNI, Ismaël GENET |
+| Version testée | commit \`${process.env.GIT_SHA ?? 'voir historique Git'}\`, fiche générée le ${new Date().toLocaleString('fr-FR')} par \`npm run fiche\` |
+| Référentiel | [plan de test](plan-de-test.md) : objectif, étapes, données et exigences de chaque cas |
 
-> Chaque cas porte un identifiant unique repris dans le nom du test automatisé, le plan de test et le rapport qualité.
-> L'intitulé du cas décrit le comportement attendu ; la colonne « Résultat obtenu » vient de l'exécution réelle.
+Chaque cas garde le même identifiant dans le nom du test automatisé, le plan de test et le rapport qualité. L'intitulé décrit le comportement attendu, et la colonne « Résultat obtenu » vient de la dernière exécution.
 
 ## Synthèse
 
 | Type de test | Cas | Réussis | Export brut | Sortie / preuves |
 |---|---|---|---|---|
 ${summary.map((s) => `| ${s[0]} | ${s[1]} | ${s[2]} | [${s[3]}](executions/${s[3]}) | [${s[4]}](executions/${s[4]}) |`).join('\n')}
-| **Total** | **${total}** | | | |
+| Total | ${total} | | | |
 
 ${sections.join('\n\n')}
+
+## Annexe : captures d'écran des tests E2E
+
+${annex.join('\n\n')}
 `);
 console.log(`docs/fiche-de-tests.md : ${total} cas`);

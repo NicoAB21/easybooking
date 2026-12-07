@@ -1,16 +1,16 @@
-# Plan de test — EasyBooking
+# Plan de test – EasyBooking
 
 | | |
 |---|---|
-| **Projet** | EasyBooking, application web de réservation de chambres (EFREI M1, module Test logiciel) |
-| **Équipe** | Nicolas ARCHAMBAULT--BONNET, Kelyan KARAOUNI, Ismaël GENET |
-| **Version du plan** | 1.0, décembre 2026 |
-| **Dépôt** | https://github.com/NicoAB21/easybooking |
-| **Documents liés** | [Sujet](sujet/sujet-easybooking.docx) · [Spécification](specification.md) · [Documentation API](api.md) · [Fiche de tests](fiche-de-tests.md) · [Rapport qualité](rapport-qualite.md) |
+| Projet | EasyBooking, application web de réservation de chambres (EFREI M1, module Test logiciel) |
+| Équipe | Nicolas ARCHAMBAULT--BONNET, Kelyan KARAOUNI, Ismaël GENET |
+| Version du plan | 1.0, décembre 2026 |
+| Dépôt | https://github.com/NicoAB21/easybooking |
+| Documents liés | [Sujet](sujet/sujet-easybooking.docx) · [Spécification](specification.md) · [Documentation API](api.md) · [Fiche de tests](fiche-de-tests.md) · [Rapport qualité](rapport-qualite.md) |
 
 ## 1. Objet
 
-Ce plan définit **quoi tester, comment, avec quels outils et selon quels critères** pour valider l'application EasyBooking. Il couvre **5 types de tests** (le sujet en exige au moins 4) avec **au moins 10 cas chacun** :
+Ce plan dit quoi tester dans EasyBooking, comment, avec quels outils et selon quels critères on considère l'application validée. Il couvre 5 types de tests, avec au moins 10 cas chacun (le sujet demande au moins 4 types) :
 
 | Type | Cas | Outil | Ce qu'on vérifie |
 |---|---|---|---|
@@ -19,9 +19,9 @@ Ce plan définit **quoi tester, comment, avec quels outils et selon quels critè
 | Sécurité (SEC) | 21 | Vitest + Supertest | Injections, XSS, authentification, sessions, contrôle d'accès, robustesse HTTP |
 | Performance (PERF) | 12 | autocannon + Vitest | Temps de réponse et débit sous charge, concurrence, endurance, mémoire |
 | Bout en bout (E2E) | 14 | Playwright (Chromium) | Les parcours utilisateur dans un vrai navigateur, avec captures d'écran |
-| **Total** | **90** | | |
+| Total | 90 | | |
 
-Chaque cas a un **identifiant unique** (`UT-01`, `SEC-15`…) qui figure dans le nom du test automatisé, dans ce plan, dans la fiche de tests et dans le rapport qualité.
+Chaque cas a un identifiant unique (`UT-01`, `SEC-15`…), repris dans le nom du test automatisé, dans ce plan, dans la fiche de tests et dans le rapport qualité.
 
 ## 2. Périmètre
 
@@ -55,32 +55,32 @@ Chaque cas a un **identifiant unique** (`UT-01`, `SEC-15`…) qui figure dans le
    + transverses : Sécurité (21) au niveau API · Performance (12) sur serveur réel
 ```
 
-Les règles métier sont isolées dans `src/rules.ts` (fonctions pures, sans base ni réseau) pour être testées en unitaire de façon exhaustive ; l'intégration vérifie leur branchement dans l'API ; l'E2E vérifie quelques parcours de bout en bout.
+Les règles métier sont regroupées dans `src/rules.ts`, sous forme de fonctions pures (sans base ni réseau), ce qui permet de les tester en détail en unitaire. Les tests d'intégration vérifient que l'API les applique bien, et les tests E2E rejouent quelques parcours complets dans le navigateur.
 
 ### 3.2 Techniques de conception des cas
 
 | Technique | Application | Exemples |
 |---|---|---|
-| **Classes d'équivalence** | Entrées valides / invalides regroupées par comportement | E-mails invalides (UT-06), dates invalides (UT-12) |
-| **Valeurs limites** | Tester juste avant, sur et juste après chaque borne | Nom 2/3/30/31 car. (UT-04/05), mot de passe 7/8 et 72/73 car. (UT-07/09), heures 7/8 et 20/21 (UT-14) |
-| **Table de décision** | Combinaison de conditions sur le chevauchement | Partiel, inclus, identique, adjacent, disjoint (UT-17/18) |
-| **Transitions d'état** | Cycle de vie session et réservation | Session : connecté → déconnecté / expiré (IT-06, SEC-11/12) ; réservation : active → annulée, pas de retour (IT-18/19) |
-| **Tests négatifs** | Chaque erreur prévue par la spec a son cas | 400, 401, 404, 409, 413, 429 |
-| **Tests de concurrence** | Requêtes simultanées sur une même ressource | Double réservation (PERF-09), doublon d'inscription (IT-22), force brute en rafale (SEC-21) |
-| **Attaques connues (OWASP Top 10)** | Injection, XSS, contrôle d'accès, authentification | SEC-01 à SEC-21 |
-| **Tests de mutation** | Vérifier que les tests détectent de vrais bugs | 10 bugs injectés par `scripts/mutation.py` (§ 9) |
+| Classes d'équivalence | Entrées valides / invalides regroupées par comportement | E-mails invalides (UT-06), dates invalides (UT-12) |
+| Valeurs limites | Tester juste avant, sur et juste après chaque borne | Nom 2/3/30/31 car. (UT-04/05), mot de passe 7/8 et 72/73 car. (UT-07/09), heures 7/8 et 20/21 (UT-14) |
+| Table de décision | Combinaison de conditions sur le chevauchement | Partiel, inclus, identique, adjacent, disjoint (UT-17/18) |
+| Transitions d'état | Cycle de vie session et réservation | Session : connecté → déconnecté / expiré (IT-06, SEC-11/12) ; réservation : active → annulée, pas de retour (IT-18/19) |
+| Tests négatifs | Chaque erreur prévue par la spec a son cas | 400, 401, 404, 409, 413, 429 |
+| Tests de concurrence | Requêtes simultanées sur une même ressource | Double réservation (PERF-09), doublon d'inscription (IT-22), force brute en rafale (SEC-21) |
+| Attaques connues (OWASP Top 10) | Injection, XSS, contrôle d'accès, authentification | SEC-01 à SEC-21 |
+| Tests de mutation | Vérifier que les tests détectent de vrais bugs | 10 bugs injectés par `scripts/mutation.py` (§ 9) |
 
 ### 3.3 Données de test
 
-- **Chambres** : jeu de démonstration fixe de 10 chambres (capacités 1 à 8, équipements variés, 1 hors service), recréé à chaque test.
-- **Utilisateurs** : créés par chaque test avec un e-mail unique (`prefixe.<horodatage>.<n>@test.fr`), mot de passe `Motdepasse1`.
-- **Dates** : relatives au jour d'exécution (demain, J+3…) pour l'API ; horloge figée (12/01/2026 09:30) pour les tests unitaires ; horloge injectable dans l'application pour tester l'expiration de session.
-- **Réservations passées** : insérées directement en base, car l'API refuse (à juste titre) de créer une réservation dans le passé.
+- Chambres : jeu de démonstration fixe de 10 chambres (capacités 1 à 8, équipements variés, 1 hors service), recréé à chaque test.
+- Utilisateurs : créés par chaque test avec un e-mail unique (`prefixe.<horodatage>.<n>@test.fr`), mot de passe `Motdepasse1`.
+- Dates : relatives au jour d'exécution (demain, J+3…) pour l'API ; horloge figée (12/01/2026 09:30) pour les tests unitaires ; horloge injectable dans l'application pour tester l'expiration de session.
+- Réservations passées : insérées directement en base, car l'API refuse (à juste titre) de créer une réservation dans le passé.
 
 ### 3.4 Isolation
 
-- UT/IT/SEC : chaque test crée une application neuve sur une **base SQLite en mémoire** (`createApp(openDb(':memory:'))`) → aucun effet de bord entre tests.
-- PERF : serveur réel lancé **dans un processus séparé** sur un port libre, avec une base fichier temporaire, pour que le générateur de charge ne fausse pas les mesures.
+- UT/IT/SEC : chaque test crée une application neuve sur une base SQLite en mémoire (`createApp(openDb(':memory:'))`), donc un test ne peut pas influencer le suivant.
+- PERF : serveur réel lancé dans un processus séparé, sur un port libre, avec une base fichier temporaire, pour que le générateur de charge ne fausse pas les mesures.
 - E2E : serveur lancé par Playwright avec une base en mémoire neuve à chaque exécution.
 
 ## 4. Environnement et outils
@@ -106,22 +106,22 @@ Les règles métier sont isolées dans `src/rules.ts` (fonctions pures, sans bas
 
 | Critère | Définition |
 |---|---|
-| **Entrée** | Le code compile (`npm run typecheck`), l'application démarre, la base de démo est chargée |
-| **Sortie (validation)** | 100 % des cas UT, IT, SEC et E2E réussis ; cas PERF réussis en CI ; couverture des lignes ≥ 90 % ; toutes les exigences FR-001 à FR-024 couvertes (§ 7) ; aucune anomalie bloquante ou majeure ouverte |
-| **Suspension** | L'application ne démarre pas, ou plus de 20 % des cas d'une suite échouent pour une même cause → on corrige avant de continuer |
-| **Reprise** | Correctif livré, suite complète relancée |
+| Entrée | Le code compile (`npm run typecheck`), l'application démarre, la base de démo est chargée |
+| Sortie (validation) | 100 % des cas UT, IT, SEC et E2E réussis ; cas PERF réussis en CI ; couverture des lignes ≥ 90 % ; toutes les exigences FR-001 à FR-024 couvertes (§ 7) ; aucune anomalie bloquante ou majeure ouverte |
+| Suspension | L'application ne démarre pas, ou plus de 20 % des cas d'une suite échouent pour une même cause : on corrige avant de continuer |
+| Reprise | Correctif livré, suite complète relancée |
 
-**Gravité des anomalies** : *bloquante* (fonction principale inutilisable ou faille de sécurité exploitable), *majeure* (fonction dégradée, contournement possible), *mineure* (défaut visuel ou de confort).
+Une anomalie est bloquante si une fonction principale est inutilisable ou si une faille de sécurité est exploitable, majeure si une fonction est dégradée ou contournable, mineure s'il s'agit d'un défaut visuel ou de confort.
 
 ## 6. Risques et priorités
 
 | Risque produit | Impact | Probabilité | Priorité | Couvert par |
 |---|---|---|---|---|
-| Double réservation d'un même créneau | Fort | Moyenne | **P1** | UT-17/18, IT-10/14, PERF-09, E2E-10 |
-| Accès aux réservations d'un autre utilisateur | Fort | Moyenne | **P1** | SEC-15/16 |
-| Vol de compte (force brute, session, injection) | Fort | Moyenne | **P1** | SEC-01, SEC-05, SEC-08 à SEC-14, SEC-21 |
-| Mot de passe exposé | Fort | Faible | **P1** | SEC-06/07 |
-| Injection de script (XSS) | Fort | Moyenne | **P1** | SEC-04, E2E-13 |
+| Double réservation d'un même créneau | Fort | Moyenne | P1 | UT-17/18, IT-10/14, PERF-09, E2E-10 |
+| Accès aux réservations d'un autre utilisateur | Fort | Moyenne | P1 | SEC-15/16 |
+| Vol de compte (force brute, session, injection) | Fort | Moyenne | P1 | SEC-01, SEC-05, SEC-08 à SEC-14, SEC-21 |
+| Mot de passe exposé | Fort | Faible | P1 | SEC-06/07 |
+| Injection de script (XSS) | Fort | Moyenne | P1 | SEC-04, E2E-13 |
 | Réservation dans le passé ou hors horaires | Moyen | Moyenne | P2 | UT-11 à UT-16, IT-15 |
 | Lenteur sous charge | Moyen | Moyenne | P2 | PERF-01 à PERF-12 |
 | Filtres incorrects | Moyen | Faible | P3 | IT-08 à IT-11, E2E-07/11 |
@@ -133,7 +133,7 @@ Les règles métier sont isolées dans `src/rules.ts` (fonctions pures, sans bas
 | Tests instables (dates, concurrence) | Horloge injectable, dates relatives, base neuve par test |
 | Tests qui passent sans rien vérifier | Campagne de mutation (§ 9) |
 
-## 7. Matrice de traçabilité exigences → tests
+## 7. Matrice de traçabilité des exigences
 
 | Exigence | Description courte | UT | IT | SEC | PERF | E2E |
 |---|---|---|---|---|---|---|
@@ -162,13 +162,13 @@ Les règles métier sont isolées dans `src/rules.ts` (fonctions pures, sans bas
 | FR-023 | Contenu affiché comme du texte | | | 04 | | 13 |
 | FR-024 | API documentée | | 21 | 17, 19 | | |
 
-Toutes les exigences ont au moins un cas de test ; les exigences P1 (FR-004, 006 à 010, 016, 021, 023) en ont dans au moins deux types.
+Chaque exigence a au moins un cas de test, et les exigences P1 (FR-004, 006 à 010, 016, 021, 023) sont testées par au moins deux types de tests.
 
 ## 8. Catalogue des cas de test
 
-Légende des techniques : **EQ** classes d'équivalence, **VL** valeurs limites, **TD** table de décision, **ET** transitions d'état, **NEG** test négatif, **CC** concurrence, **ATK** attaque.
+Abréviations des techniques : EQ classes d'équivalence, VL valeurs limites, TD table de décision, ET transitions d'état, NEG test négatif, CC concurrence, ATK attaque.
 
-### 8.1 Tests unitaires — `tests/unit/rules.test.ts`
+### 8.1 Tests unitaires (`tests/unit/rules.test.ts`)
 
 | ID | Objectif | Tech. | Données | Résultat attendu |
 |---|---|---|---|---|
@@ -194,7 +194,7 @@ Légende des techniques : **EQ** classes d'équivalence, **VL** valeurs limites,
 | UT-20 | Limiteur : blocage puis fenêtre | VL, ET | 3 tentatives max / 60 s | Bloqué à la 3e, autre IP libre, débloqué après 60 s |
 | UT-21 | Limiteur : remise à zéro | ET | 2 échecs puis succès | Débloqué |
 
-### 8.2 Tests d'intégration — `tests/integration/api.test.ts`
+### 8.2 Tests d'intégration (`tests/integration/api.test.ts`)
 
 | ID | Objectif | Tech. | Étapes | Résultat attendu |
 |---|---|---|---|---|
@@ -217,11 +217,11 @@ Légende des techniques : **EQ** classes d'équivalence, **VL** valeurs limites,
 | IT-17 | Mes réservations | EQ | 2 futures, 1 passée, 1 annulée | `upcoming` triées (2), `past` (1), annulée absente |
 | IT-18 | Annulation | ET | A réserve puis annule, B réserve le même créneau | 204, liste vide, B obtient 201 |
 | IT-19 | Annulations refusées | ET, NEG | passée ; deux fois ; id inconnu | 409 ; 204 puis 409 ; 404 |
-| IT-20 | Parcours complet par l'API | — | inscription → login → recherche → réservation → liste → annulation → logout | Chaque étape au bon code, 401 après logout |
+| IT-20 | Parcours complet par l'API | - | inscription → login → recherche → réservation → liste → annulation → logout | Chaque étape au bon code, 401 après logout |
 | IT-21 | Pages et route inconnue | EQ | pages HTML/CSS/JS ; `/api/inconnue` | 200 ; 404 JSON |
 | IT-22 | Inscriptions simultanées identiques | CC | 5 inscriptions en parallèle, même e-mail | 1 × 201, 4 × 409, 1 seul compte |
 
-### 8.3 Tests de sécurité — `tests/security/security.test.ts`
+### 8.3 Tests de sécurité (`tests/security/security.test.ts`)
 
 | ID | Menace (OWASP) | Tech. | Attaque simulée | Résultat attendu |
 |---|---|---|---|---|
@@ -230,26 +230,26 @@ Légende des techniques : **EQ** classes d'équivalence, **VL** valeurs limites,
 | SEC-03 | Injection SQL (A03) | ATK | filtres et identifiants d'URL piégés | Aucun résultat / 400 / 404, tables intactes |
 | SEC-04 | XSS stockée (A03) | ATK | nom `<img src=x onerror=alert(1)>` + analyse du front | Réponse JSON ; aucun `innerHTML`/`eval` dans `app.js` |
 | SEC-05 | Injection d'opérateurs | ATK | `{ "$ne": null }`, tableaux | 400 |
-| SEC-06 | Stockage des mots de passe (A02) | — | lecture directe en base | Empreinte bcrypt `$2b$10$…`, jamais le clair |
-| SEC-07 | Fuite de données (A02) | — | réponses register / login / me | Ni mot de passe ni empreinte |
+| SEC-06 | Stockage des mots de passe (A02) | - | lecture directe en base | Empreinte bcrypt `$2b$10$…`, jamais le clair |
+| SEC-07 | Fuite de données (A02) | - | réponses register / login / me | Ni mot de passe ni empreinte |
 | SEC-08 | Énumération de comptes (A07) | ATK | e-mail inconnu vs mauvais mot de passe | Même code, même message |
 | SEC-09 | Force brute (A07) | ATK | 10 échecs puis bon mot de passe ; puis un autre compte depuis la même IP | 429, pas de session ; l'autre compte se connecte (200) |
 | SEC-10 | Contrôle d'accès (A01) | NEG | 7 routes protégées sans cookie | 401 partout |
 | SEC-11 | Session (A07) | ATK, ET | jeton inventé, jeton injecté SQL, session de plus de 24 h | 401 |
 | SEC-12 | Session (A07) | ET | rejouer le cookie après déconnexion | 401, session supprimée en base |
-| SEC-13 | Cookie (A05) | — | attributs du `Set-Cookie` | `HttpOnly`, `SameSite=Strict`, `Max-Age=86400`, `Secure` en option |
-| SEC-14 | Prédictibilité des jetons (A02) | — | 5 connexions | 5 jetons différents de 256 bits |
+| SEC-13 | Cookie (A05) | - | attributs du `Set-Cookie` | `HttpOnly`, `SameSite=Strict`, `Max-Age=86400`, `Secure` en option |
+| SEC-14 | Prédictibilité des jetons (A02) | - | 5 connexions | 5 jetons différents de 256 bits |
 | SEC-15 | IDOR (A01) | ATK | Mallory annule la réservation d'Alice | 404 (pas 403), rien de visible |
 | SEC-16 | Affectation de masse (A01) | ATK | `userId`, `user_id`, `status` dans le corps | Ignorés : réservation à Mallory, active |
-| SEC-17 | Configuration (A05) | — | en-têtes HTTP | CSP, nosniff, DENY, no-referrer ; pas de `X-Powered-By` |
+| SEC-17 | Configuration (A05) | - | en-têtes HTTP | CSP, nosniff, DENY, no-referrer ; pas de `X-Powered-By` |
 | SEC-18 | Déni de service applicatif | ATK | corps de 20 ko | 413, rien enregistré |
 | SEC-19 | Fuite d'information (A05) | ATK | JSON malformé | 400 `JSON invalide`, aucune trace technique |
 | SEC-20 | Traversée de répertoire (A01) | ATK | `/../package.json`, variantes encodées | Jamais 200 |
 | SEC-21 | Force brute en rafale (A07) | ATK, CC | 30 tentatives simultanées | ≤ 10 traitées, ≥ 20 bloquées (429) |
 
-### 8.4 Tests de performance — `tests/perf/perf.test.ts`
+### 8.4 Tests de performance (`tests/perf/perf.test.ts`)
 
-Durée par scénario : 5 s (variable `PERF_DURATION`). autocannon ne donne pas le p95 ; on utilise le **p97,5**, plus exigeant.
+Chaque scénario dure 5 s (variable `PERF_DURATION`). autocannon ne calcule pas le p95, nous utilisons donc le p97,5, qui est plus strict.
 
 | ID | Scénario | Charge | Seuil d'acceptation | Exigence |
 |---|---|---|---|---|
@@ -264,9 +264,9 @@ Durée par scénario : 5 s (variable `PERF_DURATION`). autocannon ne donne pas l
 | PERF-09 | Même créneau demandé 20 fois simultanément | 20 requêtes parallèles | exactement 1 × 201 et 19 × 409 | SC-003 |
 | PERF-10 | 50 réservations simultanées distinctes | 50 requêtes parallèles | toutes 201 en < 3 s | FR-016 |
 | PERF-11 | Endurance, charge mixte | 50 connexions, 15 s | p99 < 500 ms, 0 erreur | SC-004 |
-| PERF-12 | Fuite mémoire | 2 vagues identiques | RSS + < 100 Mo, 2e vague p97,5 < 300 ms | — |
+| PERF-12 | Fuite mémoire | 2 vagues identiques | RSS + < 100 Mo, 2e vague p97,5 < 300 ms | - |
 
-### 8.5 Tests de bout en bout — `tests/e2e/easybooking.spec.ts`
+### 8.5 Tests de bout en bout (`tests/e2e/easybooking.spec.ts`)
 
 | ID | Parcours | Étapes principales | Résultat attendu | Capture |
 |---|---|---|---|---|
@@ -287,9 +287,9 @@ Durée par scénario : 5 s (variable `PERF_DURATION`). autocannon ne donne pas l
 
 ## 9. Contrôle de la qualité des tests
 
-1. **Couverture de code** (`npm run test:coverage`) : objectif ≥ 90 % des lignes de `src/`.
-2. **Tests de mutation** (`python3 scripts/mutation.py`) : 10 bugs réalistes injectés un par un (chevauchement, IDOR, session, limiteur, en-tête…). Chaque bug doit faire échouer au moins un test. Résultat dans la [fiche de tests](fiche-de-tests.md#contrôle-de-lefficacité-des-tests--mutation-manuelle-1010-mutants-tués).
-3. **Revue des captures d'écran** E2E : contrôle visuel de la conformité au style Booking (a permis de trouver l'anomalie A4, voir rapport).
+1. Couverture de code (`npm run test:coverage`) : objectif ≥ 90 % des lignes de `src/`.
+2. Tests de mutation (`python3 scripts/mutation.py`) : 10 bugs réalistes sont injectés un par un (chevauchement, IDOR, session, limiteur, en-tête…). Chaque bug doit faire échouer au moins un test. Résultat dans la [fiche de tests](fiche-de-tests.md#contrôle-de-lefficacité-des-tests--mutation-manuelle-1010-mutants-tués).
+3. Revue des captures d'écran E2E : on vérifie à l'œil que les écrans sont corrects. C'est ainsi que l'anomalie A4 a été trouvée (voir le rapport).
 
 ## 10. Organisation
 

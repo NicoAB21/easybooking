@@ -1,11 +1,12 @@
-# Fiche de tests — EasyBooking
+# Fiche de tests – EasyBooking
 
-**Équipe** : Nicolas ARCHAMBAULT--BONNET, Kelyan KARAOUNI, Ismaël GENET
-**Version testée** : commit `f68a4bb` · **Généré le** : 07/12/2026 12:03:37 par `npm run fiche` à partir des exports d'exécution
-**Référentiel** : [plan de test](plan-de-test.md) (objectifs, étapes, données et matrice de traçabilité de chaque cas)
+| | |
+|---|---|
+| Équipe | Nicolas ARCHAMBAULT--BONNET, Kelyan KARAOUNI, Ismaël GENET |
+| Version testée | commit `729d98d`, fiche générée le 07/12/2026 13:12:46 par `npm run fiche` |
+| Référentiel | [plan de test](plan-de-test.md) : objectif, étapes, données et exigences de chaque cas |
 
-> Chaque cas porte un identifiant unique repris dans le nom du test automatisé, le plan de test et le rapport qualité.
-> L'intitulé du cas décrit le comportement attendu ; la colonne « Résultat obtenu » vient de l'exécution réelle.
+Chaque cas garde le même identifiant dans le nom du test automatisé, le plan de test et le rapport qualité. L'intitulé décrit le comportement attendu, et la colonne « Résultat obtenu » vient de la dernière exécution.
 
 ## Synthèse
 
@@ -16,7 +17,7 @@
 | Tests de sécurité | 21 | 21 | [junit-security.xml](executions/junit-security.xml) | [sortie-security.txt](executions/sortie-security.txt) |
 | Tests de performance | 12 | 12 | [perf-results.json](executions/perf-results.json) | [perf-results.md](executions/perf-results.md) |
 | Tests E2E (bout en bout) | 14 | 14 | [e2e-results.json](executions/e2e-results.json) | [captures/](executions/captures/) |
-| **Total** | **90** | | | |
+| Total | 90 | | | |
 
 ## Tests unitaires (21 cas)
 
@@ -119,14 +120,14 @@ Seuils vérifiés par cas : voir l'intitulé de chaque test dans le [plan de tes
 | PERF-06 | POST /api/login (bcrypt) | ✅ Réussi | 10 | 232 | 46 | 210.22 | 280 | 285 | 0 / 0 |  |
 | PERF-07 | POST /api/register | ✅ Réussi | 5 | 119 | 40 | 122.66 | 249 | 254 | 0 / 0 |  |
 | PERF-08 | GET /rooms.html | ✅ Réussi | 100 | 9107 | 1822 | 54.3 | 84 | 105 | 0 / 0 |  |
-| PERF-09 | 20 réservations simultanées, même créneau | ✅ Réussi | 20 | 20 | — | — | — | — | 0 / 0 | 1 acceptée(s), 19 conflit(s) en 22 ms |
-| PERF-10 | 50 réservations simultanées, créneaux distincts | ✅ Réussi | 50 | 50 | — | — | — | — | 0 / 0 | 50/50 acceptées en 41 ms |
+| PERF-09 | 20 réservations simultanées, même créneau | ✅ Réussi | 20 | 20 | - | - | - | - | 0 / 0 | 1 acceptée(s), 19 conflit(s) en 22 ms |
+| PERF-10 | 50 réservations simultanées, créneaux distincts | ✅ Réussi | 50 | 50 | - | - | - | - | 0 / 0 | 50/50 acceptées en 41 ms |
 | PERF-11 | Mixte : chambres + session + réservations | ✅ Réussi | 50 | 22845 | 1523 | 32.29 | 75 | 93 | 0 / 0 |  |
 | PERF-12a | Vague 1 /api/rooms | ✅ Réussi | 50 | 10570 | 2114 | 23.11 | 40 | 51 | 0 / 0 |  |
 | PERF-12b | Vague 2 /api/rooms | ✅ Réussi | 50 | 11482 | 2297 | 21.23 | 43 | 49 | 0 / 0 |  |
-| PERF-12 | Stabilité mémoire | ✅ Réussi | — | — | — | — | — | — | 0 / 0 | RSS 161 → 162 Mo ; p97,5 40 → 43 ms |
+| PERF-12 | Stabilité mémoire | ✅ Réussi | - | - | - | - | - | - | 0 / 0 | RSS 161 → 162 Mo ; p97,5 40 → 43 ms |
 
-## Tests E2E — navigateur (14 cas)
+## Tests E2E dans le navigateur (14 cas)
 
 Outil : Playwright (Chromium) · Code : `tests/e2e/` · Exports : [e2e-results.json](executions/e2e-results.json), captures d'écran dans [executions/captures/](executions/captures/) · Date d'exécution : 07/12/2026 11:35:13
 
@@ -137,13 +138,13 @@ Outil : Playwright (Chromium) · Code : `tests/e2e/` · Exports : [e2e-results.j
 | E2E-03 | inscription refusée : e-mail déjà utilisé | ✅ Réussi | 6733 ms | [E2E-03-email-existant](executions/captures/E2E-03-email-existant.png) |
 | E2E-04 | connexion refusée avec un mauvais mot de passe | ✅ Réussi | 4365 ms | [E2E-04-connexion-refusee](executions/captures/E2E-04-connexion-refusee.png) |
 | E2E-05 | connexion réussie : session conservée après rechargement de la page | ✅ Réussi | 6028 ms | [E2E-05-liste-chambres](executions/captures/E2E-05-liste-chambres.png) |
-| E2E-06 | page protégée sans session : redirection vers la connexion | ✅ Réussi | 1338 ms | — |
+| E2E-06 | page protégée sans session : redirection vers la connexion | ✅ Réussi | 1338 ms | - |
 | E2E-07 | liste et filtres : capacité, équipement, et chambre hors service non réservable | ✅ Réussi | 5841 ms | [E2E-07-filtres](executions/captures/E2E-07-filtres.png) |
-| E2E-08 | réservation : choix du créneau, récapitulatif, confirmation | ✅ Réussi | 6780 ms | — |
-| E2E-09 | annulation au récapitulatif : rien n’est enregistré | ✅ Réussi | 7158 ms | — |
+| E2E-08 | réservation : choix du créneau, récapitulatif, confirmation | ✅ Réussi | 6780 ms | - |
+| E2E-09 | annulation au récapitulatif : rien n’est enregistré | ✅ Réussi | 7158 ms | - |
 | E2E-10 | conflit : un second utilisateur ne peut pas réserver un créneau déjà pris | ✅ Réussi | 10895 ms | [E2E-10-conflit](executions/captures/E2E-10-conflit.png) |
 | E2E-11 | recherche par créneau : la chambre réservée disparaît des résultats | ✅ Réussi | 7715 ms | [E2E-11-recherche-creneau](executions/captures/E2E-11-recherche-creneau.png) |
-| E2E-12 | mes réservations : affichage puis annulation après confirmation | ✅ Réussi | 8343 ms | — |
+| E2E-12 | mes réservations : affichage puis annulation après confirmation | ✅ Réussi | 8343 ms | - |
 | E2E-13 | XSS : un nom d’utilisateur contenant du HTML est affiché comme du texte, jamais exécuté | ✅ Réussi | 4769 ms | [E2E-13-xss-neutralise](executions/captures/E2E-13-xss-neutralise.png) |
 | E2E-14 | déconnexion : retour à la connexion et pages protégées inaccessibles | ✅ Réussi | 5068 ms | [E2E-14-deconnexion](executions/captures/E2E-14-deconnexion.png) |
 
@@ -163,3 +164,89 @@ Script : `scripts/mutation.py` · Export : [mutation-results.json](executions/mu
 | M08 | Filtre équipements en OU au lieu de ET | ✅ oui | IT-09 |
 | M09 | Limitation des tentatives de connexion supprimée | ✅ oui | SEC-09, SEC-21 |
 | M10 | En-tête anti-clickjacking supprimé | ✅ oui | SEC-17 |
+
+## Annexe : captures d'écran des tests E2E
+
+### E2E-01-inscription-ok
+
+E2E-01 : inscription réussie : message de succès puis redirection vers la connexion
+
+![E2E-01-inscription-ok](executions/captures/E2E-01-inscription-ok.png)
+
+### E2E-02-inscription-invalide
+
+E2E-02 : inscription refusée : e-mail invalide puis mot de passe trop faible
+
+![E2E-02-inscription-invalide](executions/captures/E2E-02-inscription-invalide.png)
+
+### E2E-03-email-existant
+
+E2E-03 : inscription refusée : e-mail déjà utilisé
+
+![E2E-03-email-existant](executions/captures/E2E-03-email-existant.png)
+
+### E2E-04-connexion-refusee
+
+E2E-04 : connexion refusée avec un mauvais mot de passe
+
+![E2E-04-connexion-refusee](executions/captures/E2E-04-connexion-refusee.png)
+
+### E2E-05-liste-chambres
+
+E2E-05 : connexion réussie : session conservée après rechargement de la page
+
+![E2E-05-liste-chambres](executions/captures/E2E-05-liste-chambres.png)
+
+### E2E-07-filtres
+
+E2E-07 : liste et filtres : capacité, équipement, et chambre hors service non réservable
+
+![E2E-07-filtres](executions/captures/E2E-07-filtres.png)
+
+### E2E-08a-recapitulatif
+
+E2E-08a :  (étape a)
+
+![E2E-08a-recapitulatif](executions/captures/E2E-08a-recapitulatif.png)
+
+### E2E-08b-reservation-confirmee
+
+E2E-08b :  (étape b)
+
+![E2E-08b-reservation-confirmee](executions/captures/E2E-08b-reservation-confirmee.png)
+
+### E2E-10-conflit
+
+E2E-10 : conflit : un second utilisateur ne peut pas réserver un créneau déjà pris
+
+![E2E-10-conflit](executions/captures/E2E-10-conflit.png)
+
+### E2E-11-recherche-creneau
+
+E2E-11 : recherche par créneau : la chambre réservée disparaît des résultats
+
+![E2E-11-recherche-creneau](executions/captures/E2E-11-recherche-creneau.png)
+
+### E2E-12a-mes-reservations
+
+E2E-12a :  (étape a)
+
+![E2E-12a-mes-reservations](executions/captures/E2E-12a-mes-reservations.png)
+
+### E2E-12b-annulation
+
+E2E-12b :  (étape b)
+
+![E2E-12b-annulation](executions/captures/E2E-12b-annulation.png)
+
+### E2E-13-xss-neutralise
+
+E2E-13 : XSS : un nom d’utilisateur contenant du HTML est affiché comme du texte, jamais exécuté
+
+![E2E-13-xss-neutralise](executions/captures/E2E-13-xss-neutralise.png)
+
+### E2E-14-deconnexion
+
+E2E-14 : déconnexion : retour à la connexion et pages protégées inaccessibles
+
+![E2E-14-deconnexion](executions/captures/E2E-14-deconnexion.png)

@@ -14,7 +14,8 @@
     "test:e2e": "playwright test",
     "test:coverage": "vitest run --project unit --project integration --project security --coverage",
     "fiche": "GIT_SHA=$(git rev-parse --short HEAD) node scripts/fiche.mjs",
-    "rapports": "for s in unit integration security; do vitest run --project $s --reporter=verbose --reporter=junit --outputFile.junit=docs/executions/junit-$s.xml > docs/executions/sortie-$s.txt 2>&1; done; npm run test:coverage > /dev/null; vitest run --project perf --reporter=verbose --reporter=junit --outputFile.junit=docs/executions/junit-perf.xml > docs/executions/sortie-perf.txt 2>&1; npm run test:e2e > docs/executions/sortie-e2e.txt 2>&1; npm run fiche"
+    "rapports": "for s in unit integration security; do vitest run --project $s --reporter=verbose --reporter=junit --outputFile.junit=docs/executions/junit-$s.xml > docs/executions/sortie-$s.txt 2>&1; done; npm run test:coverage > /dev/null; vitest run --project perf --reporter=verbose --reporter=junit --outputFile.junit=docs/executions/junit-perf.xml > docs/executions/sortie-perf.txt 2>&1; npm run test:e2e > docs/executions/sortie-e2e.txt 2>&1; npm run fiche; npm run pdf",
+    "pdf": "node scripts/pdf.mjs"
   },
   "author": "Nicolas ARCHAMBAULT--BONNET, Kelyan KARAOUNI, Ismaël GENET",
   "license": "UNLICENSED",
@@ -33,6 +34,7 @@
     "@types/supertest": "^7.2.1",
     "@vitest/coverage-v8": "^4.1.12",
     "autocannon": "^9.0.0",
+    "marked": "^18.4.0",
     "supertest": "^7.3.2",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",

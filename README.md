@@ -10,10 +10,10 @@ Mini-application web de réservation de chambres à l'heure, support du projet *
 
 | Livrable | Emplacement |
 |---|---|
-| Plan de test complet | [docs/plan-de-test.md](docs/plan-de-test.md) |
-| Fiche de tests + exports d'exécution + captures | [docs/fiche-de-tests.md](docs/fiche-de-tests.md), [docs/executions/](docs/executions/) |
+| Plan de test complet | [docs/plan-de-test.md](docs/plan-de-test.md) · [PDF](docs/pdf/plan-de-test.pdf) |
+| Fiche de tests + exports d'exécution + captures | [docs/fiche-de-tests.md](docs/fiche-de-tests.md) · [PDF](docs/pdf/fiche-de-tests.pdf), [docs/executions/](docs/executions/) |
 | Code des tests automatisés | [tests/](tests/) : `unit/`, `integration/`, `security/`, `perf/`, `e2e/` |
-| Rapport de synthèse qualité | [docs/rapport-qualite.md](docs/rapport-qualite.md) |
+| Rapport de synthèse qualité | [docs/rapport-qualite.md](docs/rapport-qualite.md) · [PDF](docs/pdf/rapport-qualite.pdf) |
 | Spécification fonctionnelle | [docs/specification.md](docs/specification.md) |
 | Documentation de l'API | [docs/api.md](docs/api.md) |
 | Lien Git | https://github.com/NicoAB21/easybooking |
@@ -48,7 +48,8 @@ npm run test:security     # SEC-01…21
 npm run test:perf         # PERF-01…12 (≈ 90 s, serveur réel + autocannon)
 npm run test:e2e          # E2E-01…14 (Playwright, captures dans docs/executions/captures/)
 npm run test:coverage     # couverture (docs/executions/coverage/index.html)
-npm run rapports          # tout exécuter, régénérer les exports et la fiche de tests
+npm run rapports          # tout exécuter, régénérer les exports, la fiche de tests et les PDF
+npm run pdf               # régénérer seulement les PDF (docs/pdf/)
 python3 scripts/mutation.py   # campagne de mutation (10 bugs injectés)
 ```
 
