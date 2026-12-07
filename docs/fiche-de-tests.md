@@ -1,7 +1,7 @@
 # Fiche de tests — EasyBooking
 
 **Équipe** : Nicolas ARCHAMBAULT--BONNET, Kelyan KARAOUNI, Ismaël GENET
-**Version testée** : commit `e2f86b6` · **Généré le** : 07/12/2026 11:56:09 par `npm run fiche` à partir des exports d'exécution
+**Version testée** : commit `f68a4bb` · **Généré le** : 07/12/2026 12:03:37 par `npm run fiche` à partir des exports d'exécution
 **Référentiel** : [plan de test](plan-de-test.md) (objectifs, étapes, données et matrice de traçabilité de chaque cas)
 
 > Chaque cas porte un identifiant unique repris dans le nom du test automatisé, le plan de test et le rapport qualité.
