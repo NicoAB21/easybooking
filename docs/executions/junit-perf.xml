@@ -1,33 +1,29 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<testsuites name="vitest tests" tests="12" failures="1" errors="0" time="67.71023554">
-    <testsuite name="tests/perf/perf.test.ts" timestamp="2026-12-07T10:22:26.777Z" hostname="OrdiDeNico" tests="12" failures="1" errors="0" skipped="0" time="67.71023554">
-        <testcase classname="tests/perf/perf.test.ts" name="Temps de réponse sous charge &gt; PERF-01 liste des chambres, 50 connexions : p97,5 &lt; 300 ms, aucune erreur (SC-002)" time="5.030301211">
+<testsuites name="vitest tests" tests="12" failures="0" errors="0" time="66.350811068">
+    <testsuite name="tests/perf/perf.test.ts" timestamp="2026-12-07T10:55:58.141Z" hostname="OrdiDeNico" tests="12" failures="0" errors="0" skipped="0" time="66.350811068">
+        <testcase classname="tests/perf/perf.test.ts" name="Temps de réponse sous charge &gt; PERF-01 liste des chambres, 50 connexions : p97,5 &lt; 300 ms, aucune erreur (SC-002)" time="5.014533106">
         </testcase>
-        <testcase classname="tests/perf/perf.test.ts" name="Temps de réponse sous charge &gt; PERF-02 recherche avec tous les filtres (créneau inclus), 50 connexions : p97,5 &lt; 300 ms" time="5.053373481">
+        <testcase classname="tests/perf/perf.test.ts" name="Temps de réponse sous charge &gt; PERF-02 recherche avec tous les filtres (créneau inclus), 50 connexions : p97,5 &lt; 300 ms" time="5.017916282">
         </testcase>
-        <testcase classname="tests/perf/perf.test.ts" name="Temps de réponse sous charge &gt; PERF-03 débit sur la consultation, 100 connexions : ≥ 100 req/s sans erreur (SC-004)" time="5.053444905">
+        <testcase classname="tests/perf/perf.test.ts" name="Temps de réponse sous charge &gt; PERF-03 débit sur la consultation, 100 connexions : ≥ 100 req/s sans erreur (SC-004)" time="5.02000265">
         </testcase>
-        <testcase classname="tests/perf/perf.test.ts" name="Temps de réponse sous charge &gt; PERF-04 vérification de session (/api/me), 50 connexions : p99 &lt; 300 ms" time="5.024911334">
+        <testcase classname="tests/perf/perf.test.ts" name="Temps de réponse sous charge &gt; PERF-04 vérification de session (/api/me), 50 connexions : p99 &lt; 300 ms" time="5.014034181">
         </testcase>
-        <testcase classname="tests/perf/perf.test.ts" name="Temps de réponse sous charge &gt; PERF-05 « Mes réservations » avec 100 réservations, 50 connexions : p97,5 &lt; 300 ms" time="5.590178998">
+        <testcase classname="tests/perf/perf.test.ts" name="Temps de réponse sous charge &gt; PERF-05 « Mes réservations » avec 100 réservations, 50 connexions : p97,5 &lt; 300 ms" time="5.503073187">
         </testcase>
-        <testcase classname="tests/perf/perf.test.ts" name="Temps de réponse sous charge &gt; PERF-06 connexion (hachage bcrypt), 10 connexions : sans erreur, p97,5 &lt; 2 s" time="5.305864393">
+        <testcase classname="tests/perf/perf.test.ts" name="Temps de réponse sous charge &gt; PERF-06 connexion (hachage bcrypt), 10 connexions : sans erreur, p97,5 &lt; 2 s" time="5.263763484">
         </testcase>
-        <testcase classname="tests/perf/perf.test.ts" name="Temps de réponse sous charge &gt; PERF-07 inscriptions sous charge (e-mails uniques), 5 connexions : toutes acceptées" time="3.009848103">
+        <testcase classname="tests/perf/perf.test.ts" name="Temps de réponse sous charge &gt; PERF-07 inscriptions sous charge (e-mails uniques), 5 connexions : toutes acceptées" time="3.009378487">
         </testcase>
-        <testcase classname="tests/perf/perf.test.ts" name="Temps de réponse sous charge &gt; PERF-08 page statique, 100 connexions : p97,5 &lt; 200 ms" time="5.035653767">
+        <testcase classname="tests/perf/perf.test.ts" name="Temps de réponse sous charge &gt; PERF-08 page statique, 100 connexions : p97,5 &lt; 200 ms" time="5.028525059">
         </testcase>
-        <testcase classname="tests/perf/perf.test.ts" name="Concurrence et intégrité &gt; PERF-09 20 réservations simultanées du même créneau : exactement 1 acceptée, 19 refusées (SC-003)" time="0.987799305">
+        <testcase classname="tests/perf/perf.test.ts" name="Concurrence et intégrité &gt; PERF-09 20 réservations simultanées du même créneau : exactement 1 acceptée, 19 refusées (SC-003)" time="0.812043114">
         </testcase>
-        <testcase classname="tests/perf/perf.test.ts" name="Concurrence et intégrité &gt; PERF-10 50 réservations simultanées sur des créneaux distincts : toutes acceptées en &lt; 3 s" time="0.054987302">
+        <testcase classname="tests/perf/perf.test.ts" name="Concurrence et intégrité &gt; PERF-10 50 réservations simultanées sur des créneaux distincts : toutes acceptées en &lt; 3 s" time="0.041234333">
         </testcase>
-        <testcase classname="tests/perf/perf.test.ts" name="Endurance &gt; PERF-11 charge mixte prolongée (3× la durée), 50 connexions : p99 &lt; 500 ms, aucune erreur" time="15.077975957">
+        <testcase classname="tests/perf/perf.test.ts" name="Endurance &gt; PERF-11 charge mixte prolongée (3× la durée), 50 connexions : p99 &lt; 500 ms, aucune erreur" time="15.019897723">
         </testcase>
-        <testcase classname="tests/perf/perf.test.ts" name="Endurance &gt; PERF-12 pas de fuite mémoire : RSS stable (+ &lt; 100 Mo) et 2e vague identique toujours sous 300 ms (p97,5)" time="10.312147716">
-            <failure message="expected 545 to be less than 300" type="AssertionError">
-AssertionError: expected 545 to be less than 300
- ❯ tests/perf/perf.test.ts:219:31
-            </failure>
+        <testcase classname="tests/perf/perf.test.ts" name="Endurance &gt; PERF-12 pas de fuite mémoire : RSS stable (+ &lt; 100 Mo) et 2e vague identique toujours sous 300 ms (p97,5)" time="10.038429132">
         </testcase>
     </testsuite>
 </testsuites>

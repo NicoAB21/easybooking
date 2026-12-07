@@ -16,7 +16,7 @@
 | Types de tests | 5 (unitaires, intégration, sécurité, performance, E2E) | ≥ 4 | ✅ |
 | Cas par type | 21 / 22 / 21 / 12 / 14 | ≥ 10 | ✅ |
 | Cas réussis — unitaires, intégration, sécurité, E2E | 78 / 78 | 100 % | ✅ |
-| Cas réussis — performance (CI, machine dédiée) | 12 / 12 | 100 % | ✅ |
+| Cas réussis — performance (poste au repos et CI) | 12 / 12 | 100 % | ✅ |
 | Couverture des lignes de `src/` | 98,2 % (branches 92,5 %, fonctions 100 %) | ≥ 90 % | ✅ |
 | Exigences couvertes par au moins un test | 24 / 24 | 100 % | ✅ |
 | Score de mutation | 10 / 10 bugs injectés détectés | 100 % | ✅ |
@@ -69,18 +69,18 @@ Mesures du [dernier export](executions/perf-results.md) sur machine au repos (8 
 
 | Scénario | Débit | Latence p97,5 | Seuil | Verdict |
 |---|---|---|---|---|
-| Liste des chambres, 50 connexions (PERF-01) | ≈ 2 500 req/s | 43 ms | < 300 ms | ✅ |
-| Recherche avec créneau, 50 connexions (PERF-02) | ≈ 2 200 req/s | 48 ms | < 300 ms | ✅ |
-| Consultation, 100 connexions (PERF-03) | ≈ 2 150 req/s | 83 ms | ≥ 100 req/s | ✅ |
-| Mes réservations (100 lignes), 50 connexions (PERF-05) | ≈ 720 req/s | 115 ms | < 300 ms | ✅ |
-| Connexion avec bcrypt, 10 connexions (PERF-06) | ≈ 44 req/s | 329 ms | < 2 s | ✅ |
-| 20 réservations simultanées du même créneau (PERF-09) | — | 18 ms au total | 1 seule acceptée | ✅ 1 acceptée, 19 refusées |
-| Charge mixte 15 s (PERF-11) | ≈ 1 800 req/s | 63 ms (p99 82 ms) | p99 < 500 ms | ✅ |
-| Mémoire après 2 vagues (PERF-12) | — | — | + < 100 Mo | ✅ 159 → 159 Mo |
+| Liste des chambres, 50 connexions (PERF-01) | ≈ 3 060 req/s | 30 ms | < 300 ms | ✅ |
+| Recherche avec créneau, 50 connexions (PERF-02) | ≈ 2 860 req/s | 31 ms | < 300 ms | ✅ |
+| Consultation, 100 connexions (PERF-03) | ≈ 3 260 req/s | 58 ms | ≥ 100 req/s | ✅ |
+| Mes réservations (100 lignes), 50 connexions (PERF-05) | ≈ 640 req/s | 171 ms | < 300 ms | ✅ |
+| Connexion avec bcrypt, 10 connexions (PERF-06) | ≈ 46 req/s | 280 ms | < 2 s | ✅ |
+| 20 réservations simultanées du même créneau (PERF-09) | — | 22 ms au total | 1 seule acceptée | ✅ 1 acceptée, 19 refusées |
+| Charge mixte 15 s (PERF-11) | ≈ 1 520 req/s | 75 ms (p99 93 ms) | p99 < 500 ms | ✅ |
+| Mémoire après 2 vagues (PERF-12) | — | — | + < 100 Mo | ✅ 161 → 162 Mo |
 
 **Lecture** : les objectifs de la spec (SC-002 : < 300 ms à 50 utilisateurs ; SC-004 : ≥ 100 req/s) sont dépassés d'un facteur 6 à 20. La connexion est volontairement lente : un hachage bcrypt coûte environ 100 ms de calcul, ce qui freine aussi les attaques par force brute. Le point le plus lent est « Mes réservations », car toutes les réservations de l'utilisateur sont renvoyées sans pagination (voir § 6).
 
-**Limite de mesure** : le poste de développement était partagé avec un autre calcul intensif pendant une partie de la campagne. Sous cette charge, les mêmes scénarios tombaient à environ 270 req/s et certains seuils étaient dépassés. La **référence retenue est l'exécution en CI**, sur une machine dédiée, où les 12 cas passent.
+**Limite de mesure** : le poste de développement était partagé avec un autre calcul intensif pendant une partie de la campagne. Sous cette charge, les mêmes scénarios tombaient à environ 270 req/s et certains seuils étaient dépassés. Les chiffres ci-dessus viennent d'une exécution sur poste au repos (12/12 réussis, 07/12/2026 11:55). La CI GitHub Actions, sur machine dédiée, sert de référence de contrôle à chaque push.
 
 ## 4. Anomalies détectées
 

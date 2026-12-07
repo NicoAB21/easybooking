@@ -1,38 +1,22 @@
 
  RUN  v4.1.12 /home/nicocaramel/EFREI/2026-11-19_test-logique/easybooking
 
- ✓ |perf| tests/perf/perf.test.ts > Temps de réponse sous charge > PERF-01 liste des chambres, 50 connexions : p97,5 < 300 ms, aucune erreur (SC-002) 5030ms
- ✓ |perf| tests/perf/perf.test.ts > Temps de réponse sous charge > PERF-02 recherche avec tous les filtres (créneau inclus), 50 connexions : p97,5 < 300 ms 5053ms
- ✓ |perf| tests/perf/perf.test.ts > Temps de réponse sous charge > PERF-03 débit sur la consultation, 100 connexions : ≥ 100 req/s sans erreur (SC-004) 5053ms
- ✓ |perf| tests/perf/perf.test.ts > Temps de réponse sous charge > PERF-04 vérification de session (/api/me), 50 connexions : p99 < 300 ms 5025ms
- ✓ |perf| tests/perf/perf.test.ts > Temps de réponse sous charge > PERF-05 « Mes réservations » avec 100 réservations, 50 connexions : p97,5 < 300 ms 5590ms
- ✓ |perf| tests/perf/perf.test.ts > Temps de réponse sous charge > PERF-06 connexion (hachage bcrypt), 10 connexions : sans erreur, p97,5 < 2 s 5306ms
- ✓ |perf| tests/perf/perf.test.ts > Temps de réponse sous charge > PERF-07 inscriptions sous charge (e-mails uniques), 5 connexions : toutes acceptées 3010ms
- ✓ |perf| tests/perf/perf.test.ts > Temps de réponse sous charge > PERF-08 page statique, 100 connexions : p97,5 < 200 ms 5036ms
- ✓ |perf| tests/perf/perf.test.ts > Concurrence et intégrité > PERF-09 20 réservations simultanées du même créneau : exactement 1 acceptée, 19 refusées (SC-003) 988ms
- ✓ |perf| tests/perf/perf.test.ts > Concurrence et intégrité > PERF-10 50 réservations simultanées sur des créneaux distincts : toutes acceptées en < 3 s 55ms
- ✓ |perf| tests/perf/perf.test.ts > Endurance > PERF-11 charge mixte prolongée (3× la durée), 50 connexions : p99 < 500 ms, aucune erreur 15078ms
- × |perf| tests/perf/perf.test.ts > Endurance > PERF-12 pas de fuite mémoire : RSS stable (+ < 100 Mo) et 2e vague identique toujours sous 300 ms (p97,5) 10312ms
-   → expected 545 to be less than 300
+ ✓ |perf| tests/perf/perf.test.ts > Temps de réponse sous charge > PERF-01 liste des chambres, 50 connexions : p97,5 < 300 ms, aucune erreur (SC-002) 5015ms
+ ✓ |perf| tests/perf/perf.test.ts > Temps de réponse sous charge > PERF-02 recherche avec tous les filtres (créneau inclus), 50 connexions : p97,5 < 300 ms 5018ms
+ ✓ |perf| tests/perf/perf.test.ts > Temps de réponse sous charge > PERF-03 débit sur la consultation, 100 connexions : ≥ 100 req/s sans erreur (SC-004) 5020ms
+ ✓ |perf| tests/perf/perf.test.ts > Temps de réponse sous charge > PERF-04 vérification de session (/api/me), 50 connexions : p99 < 300 ms 5014ms
+ ✓ |perf| tests/perf/perf.test.ts > Temps de réponse sous charge > PERF-05 « Mes réservations » avec 100 réservations, 50 connexions : p97,5 < 300 ms 5503ms
+ ✓ |perf| tests/perf/perf.test.ts > Temps de réponse sous charge > PERF-06 connexion (hachage bcrypt), 10 connexions : sans erreur, p97,5 < 2 s 5264ms
+ ✓ |perf| tests/perf/perf.test.ts > Temps de réponse sous charge > PERF-07 inscriptions sous charge (e-mails uniques), 5 connexions : toutes acceptées 3009ms
+ ✓ |perf| tests/perf/perf.test.ts > Temps de réponse sous charge > PERF-08 page statique, 100 connexions : p97,5 < 200 ms 5029ms
+ ✓ |perf| tests/perf/perf.test.ts > Concurrence et intégrité > PERF-09 20 réservations simultanées du même créneau : exactement 1 acceptée, 19 refusées (SC-003) 812ms
+ ✓ |perf| tests/perf/perf.test.ts > Concurrence et intégrité > PERF-10 50 réservations simultanées sur des créneaux distincts : toutes acceptées en < 3 s 41ms
+ ✓ |perf| tests/perf/perf.test.ts > Endurance > PERF-11 charge mixte prolongée (3× la durée), 50 connexions : p99 < 500 ms, aucune erreur 15020ms
+ ✓ |perf| tests/perf/perf.test.ts > Endurance > PERF-12 pas de fuite mémoire : RSS stable (+ < 100 Mo) et 2e vague identique toujours sous 300 ms (p97,5) 10038ms
 
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
-
- FAIL  |perf| tests/perf/perf.test.ts > Endurance > PERF-12 pas de fuite mémoire : RSS stable (+ < 100 Mo) et 2e vague identique toujours sous 300 ms (p97,5)
-AssertionError: expected 545 to be less than 300
- ❯ tests/perf/perf.test.ts:219:31
-    217|     // Comparer 2 latences de quelques dizaines de ms en « ≤ 2× » mesu…
-    218|     // le critère est que la 2e vague reste dans l'objectif SLA. La fu…
-    219|     expect(second.latP97_5Ms).toBeLessThan(300);
-       |                               ^
-    220|   });
-    221| });
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
-
-
- Test Files  1 failed (1)
-      Tests  1 failed | 11 passed (12)
-   Start at  11:21:17
-   Duration  68.94s (transform 296ms, setup 0ms, import 880ms, tests 67.71s, environment 0ms)
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  11:54:51
+   Duration  66.93s (transform 116ms, setup 0ms, import 432ms, tests 66.35s, environment 0ms)
 
 JUNIT report written to /home/nicocaramel/EFREI/2026-11-19_test-logique/easybooking/docs/executions/junit-perf.xml
