@@ -6,7 +6,7 @@
 | **Équipe** | Nicolas ARCHAMBAULT--BONNET, Kelyan KARAOUNI, Ismaël GENET |
 | **Version du plan** | 1.0, décembre 2026 |
 | **Dépôt** | https://github.com/NicoAB21/easybooking |
-| **Documents liés** | [Sujet](sujet/sujet-easybooking.docx) · [Documentation API](api.md) · [Fiche de tests](fiche-de-tests.md) · [Rapport qualité](rapport-qualite.md) |
+| **Documents liés** | [Sujet](sujet/sujet-easybooking.docx) · [Spécification](specification.md) · [Documentation API](api.md) · [Fiche de tests](fiche-de-tests.md) · [Rapport qualité](rapport-qualite.md) |
 
 ## 1. Objet
 
@@ -27,7 +27,7 @@ Chaque cas a un **identifiant unique** (`UT-01`, `SEC-15`…) qui figure dans le
 
 ### 2.1 Fonctionnalités testées (exigences du sujet)
 
-| Réf. | Fonctionnalité | Exigences (spec) |
+| Réf. | Fonctionnalité | Exigences ([spécification](specification.md)) |
 |---|---|---|
 | F1 | Créer un compte : nom, e-mail, mot de passe, validation, messages de succès/erreur | FR-001 à FR-005 |
 | F2 | Connexion, session maintenue jusqu'à la déconnexion, déconnexion | FR-006 à FR-010 |

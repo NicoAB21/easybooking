@@ -14,6 +14,7 @@ Mini-application web de réservation de chambres à l'heure, support du projet *
 | Fiche de tests + exports d'exécution + captures | [docs/fiche-de-tests.md](docs/fiche-de-tests.md), [docs/executions/](docs/executions/) |
 | Code des tests automatisés | [tests/](tests/) : `unit/`, `integration/`, `security/`, `perf/`, `e2e/` |
 | Rapport de synthèse qualité | [docs/rapport-qualite.md](docs/rapport-qualite.md) |
+| Spécification fonctionnelle | [docs/specification.md](docs/specification.md) |
 | Documentation de l'API | [docs/api.md](docs/api.md) |
 | Lien Git | https://github.com/NicoAB21/easybooking |
 

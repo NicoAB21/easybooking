@@ -1,129 +1,122 @@
-# Feature Specification: EasyBooking MVP
+# Spécification fonctionnelle — EasyBooking
 
-**Feature Branch**: `001-easybooking-mvp`
+**Équipe** : Nicolas ARCHAMBAULT--BONNET, Kelyan KARAOUNI, Ismaël GENET
+**Source** : [sujet du projet](sujet/sujet-easybooking.docx) (M1-XDMFS-14 / DEV2-2)
 
-**Created**: 2026-12-07
+Ce document traduit le sujet en parcours utilisateur, exigences testables (FR-xxx) et critères de réussite
+mesurables (SC-xxx), référencés par le [plan de test](plan-de-test.md).
 
-**Status**: Draft
+## Parcours utilisateur
 
-**Input**: User description: "Mini-application web EasyBooking (sujet M1-XDMFS-14 / DEV2-2) :
-créer un compte, se connecter (session maintenue jusqu'à la déconnexion), voir la liste des
-chambres disponibles avec filtres, réserver une chambre pour un créneau horaire précis avec
-confirmation, consulter ses réservations passées et à venir et les annuler. DA inspirée de
-Booking. L'application sert de support à au moins 4 types de tests (unitaires, intégration,
-performance, sécurité), 10 cas minimum par type."
-
-## User Scenarios & Testing *(mandatory)*
-
-### User Story 1 - Créer un compte et se connecter (Priority: P1)
+### Parcours 1 — Créer un compte et se connecter (priorité P1)
 
 Un visiteur crée un compte avec un nom d'utilisateur, une adresse e-mail et un mot de passe,
 puis se connecte avec son e-mail et son mot de passe. Il reste connecté (même après
 rechargement de la page) jusqu'à ce qu'il clique sur « Se déconnecter ».
 
-**Why this priority**: Toutes les autres fonctions exigent un utilisateur connecté.
+**Pourquoi cette priorité**: Toutes les autres fonctions exigent un utilisateur connecté.
 
-**Independent Test**: Inscription, connexion, rechargement de la page (toujours connecté),
+**Test indépendant**: Inscription, connexion, rechargement de la page (toujours connecté),
 déconnexion (retour à l'écran de connexion).
 
-**Acceptance Scenarios**:
+**Scénarios d'acceptation**:
 
-1. **Given** un visiteur sur la page d'inscription, **When** il saisit un nom d'utilisateur,
-   un e-mail valide et un mot de passe conforme puis valide, **Then** un message de réussite
+1. **Étant donné** un visiteur sur la page d'inscription, **quand** il saisit un nom d'utilisateur,
+   un e-mail valide et un mot de passe conforme puis valide, **alors** un message de réussite
    s'affiche et il peut se connecter.
-2. **Given** un e-mail déjà utilisé, **When** un visiteur tente de s'inscrire avec, **Then**
+2. **Étant donné** un e-mail déjà utilisé, **quand** un visiteur tente de s'inscrire avec, **alors**
    l'inscription est refusée avec le message « Cet e-mail est déjà utilisé ».
-3. **Given** un e-mail mal formé ou un mot de passe trop faible, **When** le visiteur valide,
-   **Then** l'inscription est refusée et le message indique le champ fautif et la règle.
-4. **Given** un compte existant, **When** l'utilisateur saisit le bon e-mail et le bon mot de
-   passe, **Then** il accède à l'application.
-5. **Given** un compte existant, **When** l'utilisateur saisit un mauvais mot de passe ou un
-   e-mail inconnu, **Then** l'accès est refusé avec le même message générique « E-mail ou mot
+3. **Étant donné** un e-mail mal formé ou un mot de passe trop faible, **quand** le visiteur valide,
+   **alors** l'inscription est refusée et le message indique le champ fautif et la règle.
+4. **Étant donné** un compte existant, **quand** l'utilisateur saisit le bon e-mail et le bon mot de
+   passe, **alors** il accède à l'application.
+5. **Étant donné** un compte existant, **quand** l'utilisateur saisit un mauvais mot de passe ou un
+   e-mail inconnu, **alors** l'accès est refusé avec le même message générique « E-mail ou mot
    de passe incorrect » (on ne révèle pas si l'e-mail existe).
-6. **Given** un utilisateur connecté, **When** il recharge la page, **Then** il est toujours
-   connecté ; **When** il se déconnecte, **Then** les pages protégées ne sont plus accessibles.
+6. **Étant donné** un utilisateur connecté, **quand** il recharge la page, **alors** il est toujours
+   connecté ; **quand** il se déconnecte, **alors** les pages protégées ne sont plus accessibles.
 
 ---
 
-### User Story 2 - Consulter les chambres disponibles (Priority: P1)
+### Parcours 2 — Consulter les chambres disponibles (priorité P1)
 
 L'utilisateur connecté voit la liste des chambres sous forme de cartes (photo, nom, capacité,
 équipements, état). Il peut filtrer par capacité minimale, par équipement et par créneau
 (date + heures) pour ne voir que les chambres libres sur ce créneau.
 
-**Why this priority**: On ne peut pas réserver sans voir les chambres.
+**Pourquoi cette priorité**: On ne peut pas réserver sans voir les chambres.
 
-**Independent Test**: Avec un jeu de chambres de démonstration, vérifier l'affichage complet,
+**Test indépendant**: Avec un jeu de chambres de démonstration, vérifier l'affichage complet,
 puis chaque filtre seul et combiné.
 
-**Acceptance Scenarios**:
+**Scénarios d'acceptation**:
 
-1. **Given** un utilisateur connecté, **When** il ouvre la page des chambres, **Then** chaque
+1. **Étant donné** un utilisateur connecté, **quand** il ouvre la page des chambres, **alors** chaque
    chambre en service apparaît avec son nom, sa capacité et ses équipements.
-2. **Given** la liste affichée, **When** il filtre « capacité ≥ 4 », **Then** seules les
+2. **Étant donné** la liste affichée, **quand** il filtre « capacité ≥ 4 », **alors** seules les
    chambres de capacité 4 ou plus restent.
-3. **Given** la liste affichée, **When** il filtre par un équipement (ex. « Wi-Fi »),
-   **Then** seules les chambres qui ont cet équipement restent.
-4. **Given** une chambre déjà réservée le 15/01 de 10h à 12h, **When** il filtre sur le 15/01
-   de 11h à 13h, **Then** cette chambre n'apparaît pas comme disponible.
-5. **Given** une chambre marquée « hors service », **When** il consulte la liste, **Then**
+3. **Étant donné** la liste affichée, **quand** il filtre par un équipement (ex. « Wi-Fi »),
+   **alors** seules les chambres qui ont cet équipement restent.
+4. **Étant donné** une chambre déjà réservée le 15/01 de 10h à 12h, **quand** il filtre sur le 15/01
+   de 11h à 13h, **alors** cette chambre n'apparaît pas comme disponible.
+5. **Étant donné** une chambre marquée « hors service », **quand** il consulte la liste, **alors**
    elle n'est pas réservable.
 
 ---
 
-### User Story 3 - Réserver une chambre pour un créneau (Priority: P1)
+### Parcours 3 — Réserver une chambre pour un créneau (priorité P1)
 
 L'utilisateur sélectionne une chambre, choisit une date, une heure de début et une heure de
 fin, voit un récapitulatif et confirme. La réservation n'est enregistrée qu'après
 confirmation, et le créneau devient indisponible pour les autres.
 
-**Why this priority**: C'est la fonction cœur de l'application.
+**Pourquoi cette priorité**: C'est la fonction cœur de l'application.
 
-**Independent Test**: Réserver un créneau libre (succès), puis tenter le même créneau avec un
+**Test indépendant**: Réserver un créneau libre (succès), puis tenter le même créneau avec un
 autre compte (refus).
 
-**Acceptance Scenarios**:
+**Scénarios d'acceptation**:
 
-1. **Given** une chambre libre sur le créneau, **When** l'utilisateur choisit le créneau,
-   **Then** un récapitulatif (chambre, date, horaires) lui demande de confirmer.
-2. **Given** le récapitulatif, **When** il confirme, **Then** la réservation est enregistrée,
+1. **Étant donné** une chambre libre sur le créneau, **quand** l'utilisateur choisit le créneau,
+   **alors** un récapitulatif (chambre, date, horaires) lui demande de confirmer.
+2. **Étant donné** le récapitulatif, **quand** il confirme, **alors** la réservation est enregistrée,
    un message de succès s'affiche et le créneau devient indisponible.
-3. **Given** le récapitulatif, **When** il annule la confirmation, **Then** rien n'est
+3. **Étant donné** le récapitulatif, **quand** il annule la confirmation, **alors** rien n'est
    enregistré.
-4. **Given** un créneau qui chevauche une réservation existante sur la même chambre,
-   **When** il confirme, **Then** la réservation est refusée avec le message « Chambre déjà
+4. **Étant donné** un créneau qui chevauche une réservation existante sur la même chambre,
+   **quand** il confirme, **alors** la réservation est refusée avec le message « Chambre déjà
    réservée sur ce créneau ».
-5. **Given** un créneau dans le passé, une heure de fin ≤ heure de début ou des horaires hors
-   plage d'ouverture, **When** il confirme, **Then** la réservation est refusée avec un
+5. **Étant donné** un créneau dans le passé, une heure de fin ≤ heure de début ou des horaires hors
+   plage d'ouverture, **quand** il confirme, **alors** la réservation est refusée avec un
    message explicite.
 
 ---
 
-### User Story 4 - Consulter et annuler ses réservations (Priority: P2)
+### Parcours 4 — Consulter et annuler ses réservations (priorité P2)
 
 L'utilisateur voit la liste de ses réservations à venir et passées (nom de la chambre, date,
 créneau) et peut annuler une réservation à venir.
 
-**Why this priority**: Utile mais l'application a déjà de la valeur sans annulation.
+**Pourquoi cette priorité**: Utile mais l'application a déjà de la valeur sans annulation.
 
-**Independent Test**: Créer deux réservations (une à venir, une passée via les données de
+**Test indépendant**: Créer deux réservations (une à venir, une passée via les données de
 démo), vérifier les deux sections, annuler celle à venir.
 
-**Acceptance Scenarios**:
+**Scénarios d'acceptation**:
 
-1. **Given** un utilisateur avec des réservations, **When** il ouvre « Mes réservations »,
-   **Then** il voit deux sections « À venir » et « Passées », chaque ligne indiquant la
+1. **Étant donné** un utilisateur avec des réservations, **quand** il ouvre « Mes réservations »,
+   **alors** il voit deux sections « À venir » et « Passées », chaque ligne indiquant la
    chambre, la date et le créneau.
-2. **Given** une réservation à venir, **When** il clique « Annuler » et confirme, **Then** elle
+2. **Étant donné** une réservation à venir, **quand** il clique « Annuler » et confirme, **alors** elle
    disparaît des réservations à venir et le créneau redevient disponible.
-3. **Given** une réservation passée, **When** il consulte la liste, **Then** aucune option
+3. **Étant donné** une réservation passée, **quand** il consulte la liste, **alors** aucune option
    d'annulation n'est proposée et le serveur refuse toute tentative.
-4. **Given** deux utilisateurs A et B, **When** A consulte ses réservations, **Then** il ne
+4. **Étant donné** deux utilisateurs A et B, **quand** A consulte ses réservations, **alors** il ne
    voit jamais celles de B, et toute tentative d'annuler une réservation de B est refusée.
 
 ---
 
-### Edge Cases
+### Cas limites
 
 - Deux utilisateurs confirment le même créneau sur la même chambre au même moment : une seule
   réservation est acceptée, l'autre reçoit le message de conflit.
@@ -139,9 +132,9 @@ démo), vérifier les deux sections, annuler celle à venir.
 - Aucune chambre ne correspond aux filtres : message « Aucune chambre ne correspond à votre
   recherche ».
 
-## Requirements *(mandatory)*
+## Exigences
 
-### Functional Requirements
+### Exigences fonctionnelles
 
 **Compte et session**
 
@@ -200,7 +193,7 @@ démo), vérifier les deux sections, annuler celle à venir.
 - **FR-024**: L'API DOIT être documentée (chaque route, entrée, sortie et code d'erreur) pour
   expliquer comment l'interface récupère et envoie les données.
 
-### Key Entities
+### Entités
 
 - **Utilisateur** : nom d'utilisateur, e-mail (unique), empreinte du mot de passe, date de
   création. Possède des réservations.
@@ -209,9 +202,9 @@ démo), vérifier les deux sections, annuler celle à venir.
   annulée), date de création. Deux réservations actives d'une même chambre ne se chevauchent
   jamais.
 
-## Success Criteria *(mandatory)*
+## Critères de réussite
 
-### Measurable Outcomes
+### Résultats mesurables
 
 - **SC-001**: Un nouvel utilisateur crée son compte et effectue sa première réservation en
   moins de 2 minutes.
@@ -228,7 +221,7 @@ démo), vérifier les deux sections, annuler celle à venir.
 - **SC-007**: Chaque exigence FR-001 à FR-024 est reliée à au moins un cas de test dans le plan
   de test.
 
-## Assumptions
+## Hypothèses
 
 - Une « chambre » est réservée à l'heure (créneau horaire), comme le demande le sujet, et non
   à la nuitée.
