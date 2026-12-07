@@ -12,8 +12,7 @@
     "test:security": "vitest run --project security",
     "test:perf": "vitest run --project perf",
     "test:e2e": "playwright test",
-    "test:coverage": "vitest run --project unit --project integration --project security --coverage",
-    "test:report": "node scripts/report.mjs"
+    "test:coverage": "vitest run --project unit --project integration --project security --coverage"
   },
   "author": "Nicolas ARCHAMBAULT--BONNET, Kelyan KARAOUNI, Ismaël GENET",
   "license": "UNLICENSED",
