@@ -2,7 +2,7 @@
 
 Mini-application web de réservation de chambres, support du projet **Test logiciel** (EFREI M1, M1-XDMFS-14 / DEV2-2).
 
-Auteur : Nicolas ARCHAMBAULT--BONNET
+Équipe : Nicolas ARCHAMBAULT--BONNET, Kelyan KARAOUNI, Ismael ⚠️ (nom de famille)
 
 ## Livrables
 
