@@ -44,7 +44,7 @@ type de test a son script npm dédié et produit un export exploitable dans la f
 
 ## Workflow d'équipe
 
-- Équipe : Nicolas ARCHAMBAULT--BONNET, Kelyan KARAOUNI, Ismael.
+- Équipe : Nicolas ARCHAMBAULT--BONNET, Kelyan KARAOUNI, Ismaël GENET.
 - Dépôt Git unique, branche `main` protégée par la règle : la suite de tests DOIT passer avant
   chaque merge.
 - Commits conventionnels (`feat:`, `test:`, `docs:`, `fix:`, `chore:`).

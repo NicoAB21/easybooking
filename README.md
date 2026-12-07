@@ -2,7 +2,7 @@
 
 Mini-application web de réservation de chambres, support du projet **Test logiciel** (EFREI M1, M1-XDMFS-14 / DEV2-2).
 
-Équipe : Nicolas ARCHAMBAULT--BONNET, Kelyan KARAOUNI, Ismael ⚠️ (nom de famille)
+Équipe : Nicolas ARCHAMBAULT--BONNET, Kelyan KARAOUNI, Ismaël GENET
 
 ## Livrables
 
