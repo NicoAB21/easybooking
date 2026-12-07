@@ -12,7 +12,9 @@
     "test:security": "vitest run --project security",
     "test:perf": "vitest run --project perf",
     "test:e2e": "playwright test",
-    "test:coverage": "vitest run --project unit --project integration --project security --coverage"
+    "test:coverage": "vitest run --project unit --project integration --project security --coverage",
+    "fiche": "GIT_SHA=$(git rev-parse --short HEAD) node scripts/fiche.mjs",
+    "rapports": "for s in unit integration security; do vitest run --project $s --reporter=verbose --reporter=junit --outputFile.junit=docs/executions/junit-$s.xml > docs/executions/sortie-$s.txt 2>&1; done; npm run test:coverage > /dev/null; vitest run --project perf --reporter=verbose --reporter=junit --outputFile.junit=docs/executions/junit-perf.xml > docs/executions/sortie-perf.txt 2>&1; npm run test:e2e > docs/executions/sortie-e2e.txt 2>&1; npm run fiche"
   },
   "author": "Nicolas ARCHAMBAULT--BONNET, Kelyan KARAOUNI, Ismaël GENET",
   "license": "UNLICENSED",

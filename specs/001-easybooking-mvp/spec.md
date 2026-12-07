@@ -160,8 +160,8 @@ démo), vérifier les deux sections, annuler celle à venir.
 - **FR-008**: Le système DOIT refuser l'accès aux pages et données protégées sans session
   valide.
 - **FR-009**: Le système NE DOIT JAMAIS stocker ni renvoyer un mot de passe en clair.
-- **FR-010**: Le système DOIT limiter les tentatives de connexion répétées (au plus 10 échecs
-  par minute pour une même adresse IP).
+- **FR-010**: Le système DOIT limiter les tentatives de connexion répétées (au plus 10 tentatives
+  par minute pour un même compte depuis une même adresse IP).
 
 **Chambres**
 

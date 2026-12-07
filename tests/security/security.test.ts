@@ -90,7 +90,7 @@ describe('Mots de passe et comptes', () => {
     expect(unknown.body).toEqual(wrong.body);
   });
 
-  it('SEC-09 force brute : après 10 échecs, la connexion est bloquée (429) même avec le bon mot de passe', async () => {
+  it('SEC-09 force brute : après 10 échecs, le compte est bloqué (429) même avec le bon mot de passe, les autres comptes non', async () => {
     const email = uniqueEmail();
     await request(ctx.app).post('/api/register').send({ username: 'cible', email, password: PASSWORD });
     for (let i = 0; i < 10; i++) {
@@ -98,7 +98,10 @@ describe('Mots de passe et comptes', () => {
     }
     const blocked = await request(ctx.app).post('/api/login').send({ email, password: PASSWORD });
     expect(blocked.status).toBe(429);
-    expect(blocked.headers['set-cookie']).toBeUndefined();
+    expect(blocked.headers['set-cookie']).toBeUndefined();    // Un autre utilisateur derrière la même IP n'est pas pénalisé (régression trouvée par PERF-09 en CI).
+    const other = uniqueEmail();
+    await request(ctx.app).post('/api/register').send({ username: 'voisin', email: other, password: PASSWORD });
+    await request(ctx.app).post('/api/login').send({ email: other, password: PASSWORD }).expect(200);
   });
 });
 

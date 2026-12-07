@@ -134,18 +134,20 @@ export function createApp(db: DB, opts: AppOptions = {}) {
   });
 
   app.post('/api/login', async (req, res) => {
-    const ip = req.ip ?? 'unknown';
-    if (limiter.isBlocked(ip)) throw new HttpError(429, 'Trop de tentatives, réessayez dans une minute');
     const { email, password } = req.body ?? {};
     if (typeof email !== 'string' || typeof password !== 'string' || !email || !password) {
       throw new HttpError(400, 'E-mail et mot de passe requis');
     }
+    // Clé = IP + compte visé : la force brute sur un compte est bloquée, sans pénaliser plusieurs utilisateurs
+    // derrière la même IP (NAT, réseau d'entreprise) — c'est ce que PERF-09 a révélé en CI.
+    const key = `${req.ip ?? 'unknown'}|${normalizeEmail(email)}`;
+    if (limiter.isBlocked(key)) throw new HttpError(429, 'Trop de tentatives, réessayez dans une minute');
     // Tentative comptée AVANT l'await : sinon une rafale de requêtes parallèles passerait toute le contrôle (SEC-21).
-    limiter.fail(ip);
+    limiter.fail(key);
     const row = q.userByEmail.get(normalizeEmail(email)) as (User & { password_hash: string }) | undefined;
     const ok = await bcrypt.compare(password, row?.password_hash ?? DUMMY_HASH);
     if (!row || !ok) throw new HttpError(401, 'E-mail ou mot de passe incorrect');
-    limiter.reset(ip);
+    limiter.reset(key);
     const token = randomBytes(32).toString('hex');
     q.insertSession.run(token, row.id, now().getTime() + SESSION_MS);
     res.set('Set-Cookie', `sid=${token}; Max-Age=${SESSION_MS / 1000}; ${cookieFlags}`);
