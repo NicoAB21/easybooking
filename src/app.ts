@@ -1,5 +1,5 @@
 import express, { type NextFunction, type Request, type Response } from 'express';
-import bcrypt from 'bcryptjs';
+import bcrypt from 'bcrypt';
 import { randomBytes } from 'node:crypto';
 import { join } from 'node:path';
 import type { DB } from './db.ts';
@@ -9,6 +9,8 @@ const SESSION_MS = 24 * 60 * 60 * 1000;
 const BCRYPT_COST = 10;
 // Hash factice : on compare quand même si l'e-mail est inconnu, pour ne pas révéler son existence par le temps de réponse.
 const DUMMY_HASH = bcrypt.hashSync('dummy-password-1', BCRYPT_COST);
+// bcrypt natif en asynchrone : le hachage (~100-300 ms) tourne dans le pool de threads libuv et ne bloque pas
+// les autres requêtes. La version synchrone (bcryptjs) faisait chuter tout le serveur à 2 req/s (PERF-06/07/08).
 
 type User = { id: number; username: string; email: string };
 type Room = { id: number; name: string; capacity: number; equipment: string; image: string; in_service: number };
@@ -101,7 +103,6 @@ export function createApp(db: DB, opts: AppOptions = {}) {
     next();
   });
   app.use(express.json({ limit: '10kb' }));
-  app.use(express.static(join(import.meta.dirname, '..', 'public')));
 
   function auth(req: Request, _res: Response, next: NextFunction) {
     const sid = parseCookies(req.headers.cookie).sid;
@@ -113,30 +114,37 @@ export function createApp(db: DB, opts: AppOptions = {}) {
 
   // --- Compte et session ---
 
-  app.post('/api/register', (req, res) => {
+  app.post('/api/register', async (req, res) => {
     const body = req.body ?? {};
     const error = validateRegistration(body);
     if (error) throw new HttpError(400, error);
     const email = normalizeEmail(body.email);
     if (q.userByEmail.get(email)) throw new HttpError(409, 'Cet e-mail est déjà utilisé');
     const username = String(body.username).trim();
-    const { lastInsertRowid } = q.insertUser.run(username, email, bcrypt.hashSync(body.password, BCRYPT_COST));
+    const hash = await bcrypt.hash(body.password, BCRYPT_COST);
+    // Re-vérifié après l'await : deux inscriptions simultanées avec le même e-mail (la contrainte UNIQUE tranche).
+    let lastInsertRowid: number | bigint;
+    try {
+      ({ lastInsertRowid } = q.insertUser.run(username, email, hash));
+    } catch (e) {
+      if ((e as { code?: string }).code === 'SQLITE_CONSTRAINT_UNIQUE') throw new HttpError(409, 'Cet e-mail est déjà utilisé');
+      throw e;
+    }
     res.status(201).json({ id: Number(lastInsertRowid), username, email });
   });
 
-  app.post('/api/login', (req, res) => {
+  app.post('/api/login', async (req, res) => {
     const ip = req.ip ?? 'unknown';
     if (limiter.isBlocked(ip)) throw new HttpError(429, 'Trop de tentatives, réessayez dans une minute');
     const { email, password } = req.body ?? {};
     if (typeof email !== 'string' || typeof password !== 'string' || !email || !password) {
       throw new HttpError(400, 'E-mail et mot de passe requis');
     }
+    // Tentative comptée AVANT l'await : sinon une rafale de requêtes parallèles passerait toute le contrôle (SEC-21).
+    limiter.fail(ip);
     const row = q.userByEmail.get(normalizeEmail(email)) as (User & { password_hash: string }) | undefined;
-    const ok = bcrypt.compareSync(password, row?.password_hash ?? DUMMY_HASH);
-    if (!row || !ok) {
-      limiter.fail(ip);
-      throw new HttpError(401, 'E-mail ou mot de passe incorrect');
-    }
+    const ok = await bcrypt.compare(password, row?.password_hash ?? DUMMY_HASH);
+    if (!row || !ok) throw new HttpError(401, 'E-mail ou mot de passe incorrect');
     limiter.reset(ip);
     const token = randomBytes(32).toString('hex');
     q.insertSession.run(token, row.id, now().getTime() + SESSION_MS);
@@ -229,6 +237,9 @@ export function createApp(db: DB, opts: AppOptions = {}) {
   app.use('/api', () => {
     throw new HttpError(404, 'Route inconnue');
   });
+
+  // Après les routes API : un appel /api/* ne déclenche plus de recherche de fichier sur le disque.
+  app.use(express.static(join(import.meta.dirname, '..', 'public')));
 
   // Gestionnaire d'erreurs unique : jamais de trace technique renvoyée au client.
   app.use((err: Error & { status?: number; type?: string }, _req: Request, res: Response, _next: NextFunction) => {

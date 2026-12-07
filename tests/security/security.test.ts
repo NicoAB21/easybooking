@@ -102,6 +102,17 @@ describe('Mots de passe et comptes', () => {
   });
 });
 
+describe('Force brute en parallèle', () => {
+  it('SEC-21 rafale de 30 tentatives simultanées : au plus 10 traitées, les autres bloquées (429)', async () => {
+    const { email } = await loggedAgent(ctx.app, 'cible');
+    const statuses = await Promise.all(
+      Array.from({ length: 30 }, (_, i) => request(ctx.app).post('/api/login').send({ email, password: `Rafale${i}xx` }).then((r) => r.status)),
+    );
+    expect(statuses.filter((s) => s === 401).length).toBeLessThanOrEqual(10);
+    expect(statuses.filter((s) => s === 429).length).toBeGreaterThanOrEqual(20);
+  });
+});
+
 describe('Authentification et sessions', () => {
   it('SEC-10 toutes les routes protégées renvoient 401 sans session', async () => {
     const routes: [string, string][] = [

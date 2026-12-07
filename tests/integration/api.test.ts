@@ -63,6 +63,17 @@ describe('US1 — Compte et session', () => {
   });
 });
 
+describe('US1 — Concurrence', () => {
+  it('IT-22 5 inscriptions simultanées avec le même e-mail : 1 compte créé, 4 refus (409)', async () => {
+    const email = uniqueEmail('doublon');
+    const statuses = await Promise.all(
+      Array.from({ length: 5 }, () => request(ctx.app).post('/api/register').send({ username: 'doublon', email, password: PASSWORD }).then((r) => r.status)),
+    );
+    expect(statuses.sort()).toEqual([201, 409, 409, 409, 409]);
+    expect((ctx.db.prepare('SELECT COUNT(*) AS n FROM users').get() as { n: number }).n).toBe(1);
+  });
+});
+
 describe('US2 — Chambres et filtres', () => {
   it('IT-07 liste complète : 10 chambres avec nom, capacité, équipements, image, état', async () => {
     const { agent } = await loggedAgent(ctx.app);

@@ -57,7 +57,7 @@ export function isPast(slot: Slot, now = new Date()): boolean {
   return slotDate(slot.date, slot.end) <= now;
 }
 
-/** Compte les échecs par clé sur une fenêtre glissante. */
+/** Compte les tentatives par clé sur une fenêtre glissante (reset après un succès). */
 // ponytail: compteur en mémoire, perdu au redémarrage et non partagé entre instances ; Redis si multi-instance.
 export function createRateLimiter(max: number, windowMs: number) {
   const hits = new Map<string, number[]>();

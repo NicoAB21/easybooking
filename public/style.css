@@ -1,3 +1,6 @@
+/* L’attribut hidden doit gagner sur les display des composants (.btn…) : bug vu sur la capture E2E-08a. */
+[hidden] { display: none !important; }
+
 :root {
   --navy: #003580;
   --blue: #006ce4;
